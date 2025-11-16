@@ -146,8 +146,8 @@ const DepositChart = () => {
             name="Mengambil Deposito" // Nama untuk legend
             stroke="#66b2ff" // Warna Biru Muda
             strokeWidth={2}
-            dot={false} // Hilangkan dot untuk tampilan yang lebih bersih
-            activeDot={{ r: 6, fill: '#66b2ff', stroke: '#fff', strokeWidth: 2 }} // Dot aktif saat hover
+            dot={false}
+            activeDot={{ r: 6, fill: '#66b2ff', stroke: '#fff', strokeWidth: 2 }}
           />
 
           <Line
