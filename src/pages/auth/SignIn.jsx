@@ -3,7 +3,7 @@ import { User, Lock, Eye, EyeOff } from 'lucide-react';
 import { useState } from 'react';
 
 export function SignIn() {
-    const [showPassword, setShowPassword] = useState(false)
+  const [showPassword, setShowPassword] = useState(false);
     return (
         <section className="m-8 flex gap-4">
             <div className="w-full lg:w-3/5 mt-24">
