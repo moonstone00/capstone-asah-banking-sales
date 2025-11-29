@@ -1,1 +1,5 @@
 @import "tailwindcss";
+
+.bg-deposito {
+  background-color: #161c32;
+}
