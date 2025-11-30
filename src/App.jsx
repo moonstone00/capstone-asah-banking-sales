@@ -8,6 +8,9 @@ import { ROUTES } from './routes/ConstantRoute';
 import Dashboard from './pages/dashboard/Dashboard';
 import { UnprotectedRoutes } from './config/UnprotectedRoutes';
 import { ProtectedRoutes } from './config/ProtectedRoutes';
+import  Layout  from './components/Layout';
+import Nasabah from './pages/nasabah/Nasabah';
+import Settings from './pages/settings/Settings';
 
 function App() {
   return (
@@ -20,7 +23,11 @@ function App() {
 
         {/* Page tersembunyi/wajib login */}
         <Route element={<ProtectedRoutes />}>
-          <Route path={ROUTES.dashboard} element={<Dashboard />} />
+          <Route path={ROUTES.dashboard} element={<Layout><Dashboard /></Layout>} />
+
+          <Route path={ROUTES.nasabah} element={<Layout><Nasabah /></Layout>} />
+
+          <Route path={ROUTES.settings} element={<Layout><Settings /></Layout>} />
         </Route>
       </Routes>
     </Router>

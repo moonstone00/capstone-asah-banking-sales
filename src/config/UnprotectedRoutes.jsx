@@ -1,27 +1,25 @@
+// UnprotectedRoutes.jsx
 import { useEffect, useState } from 'react';
-import { checkAuth } from '../api/fetchApi';
 import { Navigate, Outlet } from 'react-router-dom';
 import { ROUTES } from '../routes/ConstantRoute';
+import { checkAuth } from '../api/fetchApi';
 
 export function UnprotectedRoutes() {
-  const [isLoading, setIsLoading] = useState(true);
-  const [isAuthenticated, setIsAuthenticated] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [authenticated, setAuthenticated] = useState(false);
 
   useEffect(() => {
-    const validate = async () => {
-      const status = await checkAuth();
-      setIsAuthenticated(status);
-      setIsLoading(false);
-    };
-
+    async function validate() {
+      const result = await checkAuth();
+      setAuthenticated(result);
+      setLoading(false);
+    }
     validate();
   }, []);
 
-  if (isLoading) return null;
+  if (loading) return null;
 
-  if (isAuthenticated) {
-    return <Navigate to={ROUTES.dashboard} replace />;
-  }
+  if (authenticated) return <Navigate to={ROUTES.dashboard} replace />;
 
   return <Outlet />;
 }

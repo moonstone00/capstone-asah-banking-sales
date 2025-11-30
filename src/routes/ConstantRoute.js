@@ -3,6 +3,8 @@ const ROUTES = {
     login: '/login',
   },
   dashboard: '/dashboard',
+  nasabah: '/nasabah',
+  settings: '/settings',
 };
 
 export { ROUTES };
