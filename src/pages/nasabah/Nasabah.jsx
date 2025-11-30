@@ -1,7 +1,16 @@
 import React from 'react';
+import LeadScoringDashboard from './components/LeadScoringDashboard';
 
 export default function Nasabah() {
   return (
-    <h2 className="text-black text-2xl">Nasabah</h2>
+    <>
+      <header className="flex items-center justify-between mb-6">
+        <h1 className="text-2xl font-semibold">
+          Lead Scoring Dashboard
+        </h1>
+      </header>
+
+      <LeadScoringDashboard />
+    </>
   );
 }
