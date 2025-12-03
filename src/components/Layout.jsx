@@ -2,14 +2,14 @@ import { Home, Settings, LogOut, ChevronLeft, Table } from "lucide-react";
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ROUTES } from "../routes/ConstantRoute";
+import { ROUTES } from "../routes/ConstantRoute";  //belum terpakai
 import Footer from "./Footer";
 import { useTheme } from "../context/ThemeContext";
 
 const menuItems = [
   { icon: Home, label: "Dashboard", path: "/" },
-  { icon: Table, label: "Nasabah", path: "/nasabah" },
-  { icon: Settings, label: "Settings", path: "/Settings" },
+  { icon: Table, label: "Nasabah", path: "/Nasabah" },
+  { icon: Settings, label: "Settings", path: "/Setting" },
 ];
 
 export default function Layout({ children }) {
@@ -26,8 +26,8 @@ export default function Layout({ children }) {
   const handleLogout = () => {};
 
   const isActive = (path) => {
-    if (path === "/dashboard") {
-      return location.pathname === "/dashboard";
+    if (path === "/") {
+      return location.pathname === "/";
     }
     if (path === "/nasabah") {
       return location.pathname === "/nasabah";
@@ -37,8 +37,7 @@ export default function Layout({ children }) {
 
   return (
     <div className={`min-h-screen `}>
-      <div className="min-h-screen  bg-gray-50 dark:bg-[#121526] transition-colors duration-200"
-      style={{ backgroundImage: "url('src/Img/Screenshot 2025-10-27 211423.png')"}}>
+      <div className="min-h-screen  bg-gray-50 dark:bg-[#121526] transition-colors duration-200">
         <div
           id="sidebar"
           className={`${

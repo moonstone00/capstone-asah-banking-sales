@@ -75,6 +75,14 @@ const initialLeads = [
     status: "Contacted",
     lastContact: "2024-01-08",
   },
+  {
+    id: 9,
+    name: "William Johnson",
+    Notelp: "0812-3456-7890",
+    prediction: "Tidak",
+    status: "Contacted",
+    lastContact: "2024-01-08",
+  },
 ];
 
 export default function LeadScoringDashboard() {
