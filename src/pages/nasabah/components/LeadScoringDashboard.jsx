@@ -1,4 +1,3 @@
-// LeadScoringDashboard.jsx
 import React, { useMemo, useState, useCallback } from "react";
 import FilterBar from "./FilterBar";
 import LeadsTable from "./LeadsTable";
@@ -7,7 +6,7 @@ const formatDate = (date) => {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`; // cocok dengan input type="date"
+  return `${year}-${month}-${day}`; 
 };
 
 const initialLeads = [
@@ -114,7 +113,6 @@ export default function LeadScoringDashboard() {
         return {
           ...lead,
           status: newStatus,
-          // update lastContact hanya saat berubah dari New -> Contacted
           lastContact: wasNew ? formatDate(new Date()) : "",
         };
       })

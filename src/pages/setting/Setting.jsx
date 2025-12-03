@@ -1,4 +1,3 @@
-// src/pages/AccountSettings.jsx
 import React from "react";
 import ProfileCard from "../../pages/setting/components/ProfileCard";
 import PasswordCard from "../../pages/setting/components/PasswordCard";

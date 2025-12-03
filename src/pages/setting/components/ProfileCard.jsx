@@ -1,4 +1,3 @@
-// src/components/ProfileCard.jsx
 import React, { useState } from "react";
 
 export default function ProfileCard({ onSave }) {

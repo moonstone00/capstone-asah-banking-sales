@@ -45,8 +45,8 @@ const DepositChart = () => {
   const textFieldSx = {
    
     '& .MuiInputBase-root': {
-      color: '#fff', // Warna teks input putih
-      borderColor: '#555', // Warna border
+      color: '#fff', 
+      borderColor: '#555', 
       '&:hover fieldset': {
         borderColor: '#888',
       },
@@ -58,7 +58,7 @@ const DepositChart = () => {
         color: '#fff',
     },
     '& .MuiSvgIcon-root': {
-        color: '#fff', // Ikon kalender putih
+        color: '#fff', 
     },
   };
 
@@ -68,9 +68,9 @@ const DepositChart = () => {
         width: '100%',
         height: 450,
         padding: 3,
-        backgroundColor: '#161c32', // Background gelap
+        backgroundColor: '#161c32', 
         borderRadius: 2,
-        color: '#fff', // Warna teks default putih
+        color: '#fff', 
         boxShadow: '0 4px 12px rgba(0, 0, 0, 0.4)',
       }}
     >

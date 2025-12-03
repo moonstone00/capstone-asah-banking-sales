@@ -1,4 +1,3 @@
-// src/components/PasswordCard.jsx
 import React, { useState } from "react";
 
 export default function PasswordCard({ onUpdate }) {
