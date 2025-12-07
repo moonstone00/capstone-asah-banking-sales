@@ -2,24 +2,10 @@ import { useState } from "react";
 import { User, Lock, Eye, EyeOff } from "lucide-react";
 
 function SignIn() {
-    const [username, setusername] = useState("");
-    const [password, setPassword] = useState("");
+
+
     const [showPassword, setShowPassword] = useState(false);
-    const [error, setError] = useState("");
-
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        setError("");
-
-        if (username.length < 3 || password.length < 6) {
-            setError("username minimal 3 karakter dan password minimal 6 karakter.");
-            return;
-        }
-
-        console.log("Username", username);
-        console.log("Password:", password);
-        alert("Login berhasil! Selamat datang, Admin Sales: " + username);
-    };
+    const { formik, isLoading } = useLogin();
 
     return (
         <div className="min-h-screen bg-gray-100 flex items-center justify-center p-6">
@@ -44,7 +30,7 @@ function SignIn() {
                         </p>
                     </div>
 
-                    <form className="mx-auto w-full max-w-sm space-y-6" onSubmit={handleSubmit}>
+                    <form className="mx-auto w-full max-w-sm space-y-6" onSubmit={formik.handleSubmit}>
 
                         {/* username */}
                         <div className="space-y-2">
@@ -55,9 +41,9 @@ function SignIn() {
                                 <User className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={20} />
                                 <input
                                     type="text"
-                                    id="username"
-                                    value={username}
-                                    onChange={(e) => setusername(e.target.value)}
+                                    id="nip"
+                                    value={formik.values.nip}
+                                    onChange={formik.handleChange}
                                     placeholder="Enter your username"
                                     className="w-full px-4 py-3 pl-12 border border-gray-300 rounded-2xl focus:ring-indigo-500 focus:border-indigo-500 transition text-gray-900 placeholder:text-sm"
                                     required
@@ -75,8 +61,9 @@ function SignIn() {
                                 <input
                                     type={showPassword ? "text" : "password"}
                                     id="password"
-                                    value={password}
-                                    onChange={(e) => setPassword(e.target.value)}
+                                    name="password"
+                                    value={formik.values.password}
+                                    onChange={formik.handleChange}
                                     placeholder="Enter your password"
                                     className="w-full px-4 py-3 pl-12 pr-12 border border-gray-300 rounded-2xl focus:ring-indigo-500 focus:border-indigo-500 transition text-gray-900 placeholder:text-sm"
                                     required
@@ -122,6 +109,6 @@ function SignIn() {
             </section>
         </div>
     );
-}
+  }
 
 export default SignIn;
