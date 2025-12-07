@@ -1,5 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { SignIn } from './pages/auth/SignIn';
+import SignIn from './pages/auth/SignIn';
 import { ROUTES } from './routes/ConstantRoute';
 import Dashboard from './pages/dashboard/Dashboard';
 
