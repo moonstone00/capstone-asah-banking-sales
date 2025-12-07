@@ -11,8 +11,10 @@ import { ProtectedRoutes } from './config/ProtectedRoutes';
 import  Layout  from './components/Layout';
 import Nasabah from './pages/nasabah/Nasabah';
 import Settings from './pages/settings/Settings';
+import PredictData from './pages/nasabah/isAdmin/predict/PredictData';
 
 function App() {
+
   return (
     <Router>
       <Routes>
@@ -25,7 +27,9 @@ function App() {
         <Route element={<ProtectedRoutes />}>
           <Route path={ROUTES.dashboard} element={<Layout><Dashboard /></Layout>} />
 
-          <Route path={ROUTES.nasabah} element={<Layout><Nasabah /></Layout>} />
+          <Route path={ROUTES.nasabah.table} element={<Layout><Nasabah /></Layout>} />
+
+          <Route path={ROUTES.nasabah.predict} element={<Layout><PredictData /></Layout>} />
 
           <Route path={ROUTES.settings} element={<Layout><Settings /></Layout>} />
         </Route>

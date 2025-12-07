@@ -22,7 +22,7 @@ export const checkAuth = async () => {
 
 export async function loginUser(data) {
   try {
-    const response = await api.post('/auth/login', data);
+    const response = await api.post('/auth/login', data, { withCredentials: true });
     return response.data;
   } catch (error) {
     console.error('Login error:', error);

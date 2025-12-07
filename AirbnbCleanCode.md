@@ -1,4 +1,4 @@
-# 🧭 Panduan Penulisan Kode React/JSX (Berdasarkan Airbnb Style Guide)
+<!-- # 🧭 Panduan Penulisan Kode React/JSX (Berdasarkan Airbnb Style Guide)
 
 Panduan ini merupakan versi ringkas dan terjemahan dari _Airbnb React/JSX Style Guide_.  
 Tujuannya untuk menjaga **konsistensi**, **keterbacaan**, dan **kualitas kode** dalam proyek React Anda.
@@ -226,4 +226,4 @@ Panduan asli oleh [Airbnb JavaScript Style Guide](https://github.com/airbnb/java
 ---
 
 **Lisensi:** MIT  
-Diterjemahkan dan diringkas oleh **Muhamad Maulana**.
+Diterjemahkan dan diringkas oleh **Muhamad Maulana**. -->

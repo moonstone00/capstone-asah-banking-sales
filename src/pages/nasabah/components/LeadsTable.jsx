@@ -1,4 +1,3 @@
-// LeadsTable.jsx
 import React, { useMemo } from "react";
 import {
   flexRender,

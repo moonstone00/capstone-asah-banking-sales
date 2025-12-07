@@ -143,8 +143,8 @@ export default function LeadScoringDashboard() {
   }, [leads, searchName, statusFilter, scoreFilter, dateFrom, dateTo]);
 
   return (
-    <div className="mb-6 flex flex-col gap-4 rounded-2xl bg-deposito text-slate-100 px-8 py-8">
-      <div className="w-full max-w-[1600px] mx-auto px-4">
+    <div className="mb-6 flex flex-col gap-4 rounded-2xl bg-deposito text-slate-100">
+      <div className="w-full max-w-[1600px] mx-auto">
         <FilterBar
           search={searchName}
           onSearchChange={setSearchName}

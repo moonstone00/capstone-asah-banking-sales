@@ -11,7 +11,8 @@ export function useLogin() {
 
   const loginMutation = useMutation({
     mutationFn: loginUser,
-    onSuccess: () => {
+    onSuccess: (response) => {
+      localStorage.setItem("user", response.user.role);
       navigate(ROUTES.dashboard);
     },
     onError: (err) => {
