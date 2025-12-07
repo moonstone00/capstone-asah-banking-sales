@@ -55,7 +55,7 @@ export default function Layout({ children }) {
           <div className="flex flex-col h-full">
             <div className="flex items-center justify-center h-20 border-b border-gray-200 dark:border-gray-700 px-4">
               <img
-                src="src/Img/Screenshot 2025-11-28 170101.png"
+                src="src/img/Screenshot 2025-11-03 183903.png"
                 alt="Logo"
                 className={`transition-all duration-300 object-contain ${
                   isSidebarOpen ? "h-12 w-auto" : "h-10 w-10"

@@ -50,7 +50,7 @@ export default function PasswordCard({ onUpdate }) {
           onClick={handleUpdate}
           className="px-6 py-2 bg-slate-800 text-slate-200 rounded-xl border border-slate-700 hover:bg-slate-700"
         >
-          Button
+          Submit
         </button>
       </div>
     </div>
