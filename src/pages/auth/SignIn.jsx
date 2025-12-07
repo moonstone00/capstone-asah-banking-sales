@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { User, Lock, Eye, EyeOff } from "lucide-react";
+import { useLogin } from "../../hooks/auth/useLogin";
 
 function SignIn() {
 
@@ -78,12 +79,12 @@ function SignIn() {
                             </div>
                         </div>
 
-                        {/* Error */}
+                        {/* Error
                         {error && (
                             <p className="text-red-500 text-sm text-center font-medium">
                                 {error}
                             </p>
-                        )}
+                        )} */}
 
                         {/* Remember Me + Forgot Password */}
                         <div className="flex items-center justify-between text-sm">

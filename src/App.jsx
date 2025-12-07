@@ -3,7 +3,6 @@ import {
   Routes,
   Route, Navigate,
 } from 'react-router-dom';
-import { SignIn } from './pages/auth/SignIn';
 import { ROUTES } from './routes/ConstantRoute';
 import Dashboard from './pages/dashboard/Dashboard';
 import { UnprotectedRoutes } from './config/UnprotectedRoutes';
@@ -12,6 +11,7 @@ import  Layout  from './components/Layout';
 import Nasabah from './pages/nasabah/Nasabah';
 import Settings from './pages/settings/Settings';
 import PredictData from './pages/nasabah/isAdmin/predict/PredictData';
+import SignIn from './pages/auth/SignIn';
 
 function App() {
 
