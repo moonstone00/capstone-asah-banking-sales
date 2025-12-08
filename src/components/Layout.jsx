@@ -31,7 +31,7 @@ const menuItems = [
     path: '/nasabah',
     children: [
       { label: 'Table', path: '/nasabah/table' },
-      { label: 'Predict Data', path: '/nasabah/predict' }]
+      { label: 'Predict Data', path: '/nasabah/predict-data' }]
     //   role === "admin" ? { label: 'Predict Data', path: '/nasabah/predict-data' } : null
     // ].filter(Boolean),
   },

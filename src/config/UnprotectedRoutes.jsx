@@ -1,4 +1,3 @@
-// UnprotectedRoutes.jsx
 import { useEffect, useState } from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 import { ROUTES } from '../routes/ConstantRoute';
@@ -9,12 +8,16 @@ export function UnprotectedRoutes() {
   const [authenticated, setAuthenticated] = useState(false);
 
   useEffect(() => {
+    let mounted = true;
     async function validate() {
       const result = await checkAuth();
-      setAuthenticated(result);
-      setLoading(false);
+      if (mounted) {
+        setAuthenticated(result);
+        setLoading(false);
+      }
     }
     validate();
+    return () => { mounted = false; };
   }, []);
 
   if (loading) return null;

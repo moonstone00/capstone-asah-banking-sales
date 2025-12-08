@@ -16,10 +16,6 @@ import { Database } from "lucide-react";
 import {useAddNasabahFormInput} from "../../../../hooks/nasabah/admin/useAddNasabahFormInput.js";
 import { color } from "framer-motion";
 
-// sekarang saya sudah bisa memprediksi data dan itu hasil prediksi_result disimpan dalam database, tetapi sekarang kan masukinnya itu manual atau lewat form secara satu persatu, nah saya ingin saya bisa langsung input file exel dimana file tersebut kolomnya sudah sesuai dengan yang ada di database, saya membuat itu agar tidak perlu input manual secara satu per satu. Saya sudah membuatkan page nya yaitu Excel.jsx tetapi saya juga ingin menggunakan tanstack dan nanti logika tanstack disimpan di hook->admin->excel.js.
-
-// saya ingin pada backend di js nya itu buat contorller baru aja namanya uploadExcelNasabah yang fungsinya untuk menerima file excel, lalu nanti di parse menggunakan library xlsx, lalu di loop setiap barisnya untuk dimasukkan ke database. saya ingin kamu buatkan controller tersebut dengan menggunakan async await dan try catch serta validasi file excel nya. lalu saya juga ingin kamu buatkan route baru di routes/nasabah.js dengan endpoint /upload-excel yang methodnya post dan menggunakan controller uploadExcelNasabah. lalu saya juga ingin kamu buatkan hook baru di hooks/nasabah/admin/useUploadExcelNasabah.js yang isinya function uploadExcelNasabah(file) yang mengirim file excel ke endpoint /upload-excel menggunakan form-data. lalu terakhir saya ingin kamu buatkan logic di page Excel.jsx untuk menghandle upload file excel menggunakan hook useUploadExcelNasabah.js tersebut. tolong buatkan semuanya ya mulai dari controller, route, hook, dan logic di page Excel.jsx. terima kasih
-
 const MARITAL = ["single", "married", "divorced"];
 const YESNO = ["yes", "no"];
 const CONTACT = ["cellular", "telephone"];
