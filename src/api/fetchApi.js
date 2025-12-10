@@ -44,6 +44,7 @@ export const checkAuth = async () => {
   try {
     const res = await api.get('/auth/me', { withCredentials: true });
     return res.status === 200;
+    // return res.data.user;
   } catch (err) {
     return false;
   }

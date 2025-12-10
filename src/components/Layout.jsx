@@ -22,6 +22,7 @@ const useTheme = () => {
 
 const role = localStorage.getItem('user');
 
+
 // 1. UPDATE STRUKTUR MENU dengan Child
 const menuItems = [
   { icon: Home, label: 'Dashboard', path: ROUTES.dashboard },
@@ -37,6 +38,20 @@ const menuItems = [
   },
   { icon: Settings, label: 'Settings', path: '/Settings' },
 ];
+
+const filteredMenuItems = menuItems.map((item) => {
+  if (item.label === "Nasabah") {
+    const filteredChildren = item.children.filter((child) => {
+      if (child.label === "Predict Data") {
+        return role === "admin"; 
+      }
+      return true;
+    });
+
+    return { ...item, children: filteredChildren };
+  }
+  return item;
+});
 
 export default function Layout({ children }) {
   const location = useLocation();
@@ -164,7 +179,7 @@ export default function Layout({ children }) {
 
           {/* Navigasi Utama */}
           <nav className="flex-1 py-4 px-3 overflow-y-auto">
-            {menuItems.map((item, index) => {
+            {filteredMenuItems.map((item, index) => {
               const Icon = item.icon;
               const hasChildren = !!item.children;
               const active = isActive(item.path);

@@ -9,9 +9,11 @@ import { UnprotectedRoutes } from './config/UnprotectedRoutes';
 import { ProtectedRoutes } from './config/ProtectedRoutes';
 import  Layout  from './components/Layout';
 import Nasabah from './pages/nasabah/Nasabah';
-import Settings from './pages/settings/Settings';
+import Setting from './pages/setting/Setting';
 import PredictData from './pages/nasabah/isAdmin/predict/PredictData';
 import SignIn from './pages/auth/SignIn';
+import NotFound from './pages/404/NotFound';
+
 
 function App() {
 
@@ -29,10 +31,16 @@ function App() {
 
           <Route path={ROUTES.nasabah.table} element={<Layout><Nasabah /></Layout>} />
 
-          <Route path={ROUTES.nasabah.predict} element={<Layout><PredictData /></Layout>} />
+          {
+            localStorage.getItem("user") === "admin" && (
+              <Route path={ROUTES.nasabah.predict} element={<Layout><PredictData /></Layout>} />
+            )
+          }
 
-          <Route path={ROUTES.settings} element={<Layout><Settings /></Layout>} />
+          <Route path={ROUTES.settings} element={<Layout><Setting /></Layout>} />
         </Route>
+
+        <Route path="*" element={<NotFound/>} />
       </Routes>
     </Router>
   );

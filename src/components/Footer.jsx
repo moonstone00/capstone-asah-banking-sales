@@ -3,7 +3,6 @@ import { useState, useEffect } from 'react';
 export default function Footer({ isSidebarOpen }) {
   const [isMobile, setIsMobile] = useState(false);
   useEffect(() => {
-    // Fungsi cek apakah tampilan sedang mobile
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
     checkMobile();
 

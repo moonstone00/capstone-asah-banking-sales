@@ -1,150 +1,66 @@
-// LeadScoringDashboard.jsx
-import React, { useMemo, useState, useCallback } from "react";
+// components/LeadScoringDashboard.jsx
+import React, { useMemo, useState } from "react";
 import FilterBar from "./FilterBar";
 import LeadsTable from "./LeadsTable";
 
-const formatDate = (date) => {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`; // cocok dengan input type="date"
-};
+// IMPORT kedua hook useTable (nama fungsi sama, tapi path beda)
+import { useTable as useTableAdmin } from "../../../hooks/nasabah/admin/useTable.js";
+import { useTable as useTableSales } from "../../../hooks/nasabah/sales/useTable.js";
 
-const initialLeads = [
-  {
-    id: 1,
-    name: "Sarah Anderson",
-    Notelp: "0812-3456-7890",
-    prediction: "Ya",
-    status: "New",
-    lastContact: "2024-01-15",
-  },
-  {
-    id: 2,
-    name: "Michael Chen",
-    Notelp: "0812-3456-7890",
-    prediction: "Ya",
-    status: "Contacted",
-    lastContact: "2024-01-14",
-  },
-  {
-    id: 3,
-    name: "Emily Rodriguez",
-    Notelp: "0812-3456-7890",
-    prediction: "Ya",
-    status: "New",
-    lastContact: "2024-01-13",
-  },
-  {
-    id: 4,
-    name: "David Thompson",
-    Notelp: "0812-3456-7890",
-    prediction: "Ya",
-    status: "Contacted",
-    lastContact: "2024-01-12",
-  },
-  {
-    id: 5,
-    name: "Jennifer Lee",
-    Notelp: "0812-3456-7890",
-    prediction: "Ya",
-    status: "New",
-    lastContact: "",
-  },
-  {
-    id: 6,
-    name: "Robert Martinez",
-    Notelp: "0812-3456-7890",
-    prediction: "Ya",
-    status: "Contacted",
-    lastContact: "2024-01-10",
-  },
-  {
-    id: 7,
-    name: "Jessica Park",
-    Notelp: "0812-3456-7890",
-    prediction: "Tidak",
-    status: "New",
-    lastContact: "2024-01-09",
-  },
-  {
-    id: 8,
-    name: "William Johnson",
-    Notelp: "0812-3456-7890",
-    prediction: "Tidak",
-    status: "Contacted",
-    lastContact: "2024-01-08",
-  },
-];
+export default function LeadScoringDashboard({ dataNasabah: initialDataFromParent, isLoading: parentLoading }) {
+  const role = localStorage.getItem("role") || localStorage.getItem("user") || "sales";
 
-export default function LeadScoringDashboard() {
-  const [leads, setLeads] = useState(initialLeads);
+  // pilih hook sesuai role (admin -> GET /nasabah, sales -> GET /nasabah/me)
+  const adminHook = useTableAdmin();
+  const salesHook = useTableSales();
 
-  // filter state
+  const dataNasabah = role === "admin" ? (adminHook.data ?? []) : (salesHook.data ?? []);
+  const isLoading = role === "admin" ? adminHook.isLoading : salesHook.isLoading;
+
   const [searchName, setSearchName] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
   const [scoreFilter, setScoreFilter] = useState("All");
-  const [dateFrom, setDateFrom] = useState("");
-  const [dateTo, setDateTo] = useState("");
-
-  const handleResetFilters = () => {
-    setSearchName("");
-    setStatusFilter("All");
-    setScoreFilter("All");
-    setDateFrom("");
-    setDateTo("");
-  };
-
-  const handleToggleStatus = useCallback((id) => {
-    setLeads((prev) =>
-      prev.map((lead) => {
-        if (lead.id !== id) return lead;
-
-        const wasNew = lead.status === "New";
-        const newStatus = wasNew ? "Contacted" : "New";
-
-        return {
-          ...lead,
-          status: newStatus,
-          // update lastContact hanya saat berubah dari New -> Contacted
-          lastContact: wasNew ? formatDate(new Date()) : "",
-        };
-      })
-    );
-  }, []);
 
   const filteredLeads = useMemo(() => {
-    return leads.filter((lead) => {
-      if (
-        searchName &&
-        !lead.name.toLowerCase().includes(searchName.toLowerCase())
-      ) {
-        return false;
+    const arr = Array.isArray(dataNasabah) ? dataNasabah : [];
+    const s = (searchName || "").trim().toLowerCase();
+
+    return arr.filter((item) => {
+      const pred = String(item.prediksi_result ?? "").toLowerCase();
+
+      // SALES hanya boleh melihat prediksi_result = yes
+      if (role === "sales" && pred !== "yes") return false;
+
+      // SEARCH
+      if (s) {
+        const matchName = String(item.customer_name ?? "").toLowerCase().includes(s);
+        const matchContact = String(item.contact_info ?? "").toLowerCase().includes(s);
+        const matchPred = pred.includes(s);
+
+        if (role === "sales") {
+          if (!matchName && !matchContact) return false;
+        } else {
+          if (!matchName && !matchContact && !matchPred) return false;
+        }
       }
 
-      if (statusFilter !== "All" && lead.status !== statusFilter) {
-        return false;
+      // STATUS filter
+      if (statusFilter !== "All") {
+        if (String(item.status ?? "") !== statusFilter) return false;
       }
 
-      if (scoreFilter !== "All" && lead.prediction !== scoreFilter) {
-        return false;
-      }
-
-      if (dateFrom || dateTo) {
-        if (!lead.lastContact) return false;
-
-        const contactDate = new Date(lead.lastContact);
-        if (dateFrom && contactDate < new Date(dateFrom)) return false;
-        if (dateTo && contactDate > new Date(dateTo)) return false;
+      // SCORE filter
+      if (scoreFilter !== "All") {
+        if (String(item.prediksi_result ?? "") !== scoreFilter) return false;
       }
 
       return true;
     });
-  }, [leads, searchName, statusFilter, scoreFilter, dateFrom, dateTo]);
+  }, [dataNasabah, searchName, statusFilter, scoreFilter, role]);
 
   return (
-    <div className="mb-6 flex flex-col gap-4 rounded-2xl bg-deposito text-slate-100">
-      <div className="w-full max-w-[1600px] mx-auto">
+    <div className="mb-6 flex flex-col gap-4 rounded-2xl bg-deposito text-slate-100 px-8 py-8">
+      <div className="w-full max-w-[1600px] mx-auto px-4">
         <FilterBar
           search={searchName}
           onSearchChange={setSearchName}
@@ -152,18 +68,14 @@ export default function LeadScoringDashboard() {
           onStatusFilterChange={setStatusFilter}
           scoreFilter={scoreFilter}
           onScoreFilterChange={setScoreFilter}
-          dateFrom={dateFrom}
-          dateTo={dateTo}
-          onDateFromChange={setDateFrom}
-          onDateToChange={setDateTo}
-          onReset={handleResetFilters}
+          onReset={() => {
+            setSearchName("");
+            setStatusFilter("All");
+            setScoreFilter("All");
+          }}
         />
 
-        <LeadsTable
-          leads={filteredLeads}
-          totalLeads={leads.length}
-          onToggleStatus={handleToggleStatus}
-        />
+        <LeadsTable data={filteredLeads} totalLeads={filteredLeads.length} role={role} />
       </div>
     </div>
   );
