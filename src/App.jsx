@@ -21,6 +21,7 @@ function App() {
         <Route element={<UnprotectedRoutes />}>
           <Route path="/" element={<Navigate to={ROUTES.auth.login} replace />} />
           <Route path={ROUTES.auth.login} element={<SignIn />} />
+          <Route path={ROUTES.settings} element={<Layout><Settings /></Layout>} />
         </Route>
 
         {/* Page tersembunyi/wajib login */}
@@ -31,7 +32,6 @@ function App() {
 
           <Route path={ROUTES.nasabah.predict} element={<Layout><PredictData /></Layout>} />
 
-          <Route path={ROUTES.settings} element={<Layout><Settings /></Layout>} />
         </Route>
       </Routes>
     </Router>
