@@ -35,7 +35,7 @@ const menuItems = [
     //   role === "admin" ? { label: 'Predict Data', path: '/nasabah/predict-data' } : null
     // ].filter(Boolean),
   },
-  { icon: Settings, label: 'Settings', path: '/Settings' },
+  { icon: Settings, label: 'Settings', path: '/Setting' },
 ];
 
 export default function Layout({ children }) {

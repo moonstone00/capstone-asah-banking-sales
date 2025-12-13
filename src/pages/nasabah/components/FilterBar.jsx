@@ -1,4 +1,3 @@
-// FilterBar.jsx
 import React from "react";
 
 export default function FilterBar({
@@ -95,3 +94,4 @@ export default function FilterBar({
     </div>
   );
 }
+

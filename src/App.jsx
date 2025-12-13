@@ -9,7 +9,7 @@ import { UnprotectedRoutes } from './config/UnprotectedRoutes';
 import { ProtectedRoutes } from './config/ProtectedRoutes';
 import  Layout  from './components/Layout';
 import Nasabah from './pages/nasabah/Nasabah';
-import Settings from './pages/settings/Settings';
+import Setting from './pages/setting/Setting';
 import PredictData from './pages/nasabah/isAdmin/predict/PredictData';
 import SignIn from './pages/auth/SignIn';
 
@@ -18,10 +18,11 @@ function App() {
   return (
     <Router>
       <Routes>
+
         <Route element={<UnprotectedRoutes />}>
           <Route path="/" element={<Navigate to={ROUTES.auth.login} replace />} />
           <Route path={ROUTES.auth.login} element={<SignIn />} />
-          <Route path={ROUTES.settings} element={<Layout><Settings /></Layout>} />
+          
         </Route>
 
         {/* Page tersembunyi/wajib login */}
@@ -31,7 +32,7 @@ function App() {
           <Route path={ROUTES.nasabah.table} element={<Layout><Nasabah /></Layout>} />
 
           <Route path={ROUTES.nasabah.predict} element={<Layout><PredictData /></Layout>} />
-
+          <Route path="/setting" element={<Setting />} />
         </Route>
       </Routes>
     </Router>

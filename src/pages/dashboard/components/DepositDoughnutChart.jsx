@@ -6,8 +6,8 @@ import { Box, Typography } from '@mui/material';
 ChartJS.register(ArcElement, Tooltip, Legend);
 
 const dataDeposito = {
-  mengambil: 60, // Persentase nasabah mengambil deposito
-  tidakMengambil: 40, // Persentase nasabah tidak mengambil deposito
+  mengambil: 60,
+  tidakMengambil: 40, 
 };
 
 const DepositDoughnutChart = () => {
@@ -37,9 +37,9 @@ const DepositDoughnutChart = () => {
 
     plugins: {
       legend: {
-        position: 'right', // Legenda di kanan
+        position: 'right', 
         labels: {
-          color: '#fff', // Warna teks legenda putih
+          color: '#fff', 
           font: {
             size: 14,
           },
@@ -60,7 +60,7 @@ const DepositDoughnutChart = () => {
               label += ': ';
             }
             if (context.parsed !== null) {
-              label += context.parsed + '%'; // add percent symbol
+              label += context.parsed + '%'; 
             }
             return label;
           }
