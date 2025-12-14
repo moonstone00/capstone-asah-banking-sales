@@ -55,13 +55,13 @@ export default function Excel() {
 
       {/* ⭐ Input user NIP */}
       <div className="mb-4">
-        <label className="block mb-1 text-sm font-medium">User NIP</label>
+        <label className="block mb-1 text-sm font-medium text-[#f1f1f1]">User NIP</label>
         <input
           type="text"
           value={userNip}
           onChange={(e) => setUserNip(e.target.value)}
-          placeholder="Misal: AD43254"
-          className="w-full px-3 py-2 border rounded-md dark:bg-[#1a1f30]"
+          placeholder="Misal: SL43254"
+          className="w-full px-3 py-2 border rounded-md dark:border-gray-600"
         />
       </div>
 
@@ -74,7 +74,7 @@ export default function Excel() {
         >
           <Upload className="w-8 h-8 mb-3 text-blue-500" />
 
-          <p className="text-sm">Klik atau seret file CSV</p>
+          <p className="text-sm text-[#f1f1f1]">Tambahkan file CSV di sini</p>
 
           <input
             id="csv-file"

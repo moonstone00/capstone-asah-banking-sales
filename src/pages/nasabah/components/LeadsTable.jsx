@@ -110,10 +110,17 @@ export default function LeadsTable({ data, totalLeads, role }) {
       },
       {
         accessorKey: "prediksi_result",
-        header: "Prediction",
+        header: currentRole === "sales" ? "Call Type" : "Prediction",
         cell: ({ row }) => {
           const val = row.original.prediksi_result ?? "-";
           const isYes = String(val).toLowerCase() === "yes";
+          let displayVal = val;
+
+          // Hanya untuk role sales ubah tampilan
+          if (currentRole === "sales") {
+            if (isYes) displayVal = "telephone";
+            else if (String(val).toLowerCase() === "no") displayVal = "chat";
+          }
 
           return (
             <span
@@ -123,7 +130,7 @@ export default function LeadsTable({ data, totalLeads, role }) {
                   : "bg-rose-500/10 text-rose-300 border-rose-500/40"
               }`}
             >
-              {val}
+              {displayVal}
             </span>
           );
         },
