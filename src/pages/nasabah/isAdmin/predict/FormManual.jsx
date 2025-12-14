@@ -1,4 +1,3 @@
-// src/components/FormManual.jsx
 import React, { useState } from "react";
 import Card from "../../components/Card.jsx";
 import {
@@ -15,6 +14,7 @@ import {
 import { Database } from "lucide-react";
 import {useAddNasabahFormInput} from "../../../../hooks/nasabah/admin/useAddNasabahFormInput.js";
 import { color } from "framer-motion";
+import AlertSnackbar from "../../../../components/AlertSnackbar.jsx";
 
 const MARITAL = ["single", "married", "divorced"];
 const YESNO = ["yes", "no"];
@@ -420,22 +420,16 @@ export default function FormManual() {
       </form>
 
       {/* Snackbars */}
-      <Snackbar
+      <AlertSnackbar
         open={snackbarOpen}
-        autoHideDuration={4000}
         onClose={() => setSnackbarOpen(false)}
-        anchorOrigin={{ vertical: "top", horizontal: "right" }}
-      >
-        {snackbarErr ? (
-          <Alert severity="error" onClose={() => setSnackbarOpen(false)} sx={{ width: "100%" }}>
-            {snackbarErr || (isError ? error?.message : "Error")}
-          </Alert>
-        ) : (
-          <Alert severity="success" onClose={() => setSnackbarOpen(false)} sx={{ width: "100%" }}>
-            Data nasabah berhasil dibuat
-          </Alert>
-        )}
-      </Snackbar>
+        message={
+          snackbarErr
+            ? snackbarErr || (isError ? error?.message : "Error")
+            : "Data nasabah berhasil dibuat"
+        }
+        severity={snackbarErr ? "error" : "success"}
+      />
     </Card>
   );
 }

@@ -6,18 +6,6 @@ import App from './App';
 import { ThemeProvider } from './context/ThemeContext';
 import QueryProvider from './context/QueryProvider';
 
-// const theme = createTheme({
-//   palette: {
-//     mode: 'light', // atau 'dark'
-//     primary: {
-//       main: '#673ab7', // warna utama
-//     },
-//     secondary: {
-//       main: '#f50057',
-//     },
-//   },
-// });
-
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <QueryProvider>

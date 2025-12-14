@@ -4,8 +4,9 @@ import {
   getCoreRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-
+import { useSearchParams } from "react-router-dom";
 import { Edit2 as Edit2Icon } from "lucide-react";
+
 import {
   Dialog,
   DialogTitle,
@@ -19,10 +20,18 @@ import {
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
 
-import { useUpdateNasabah } from "../../../hooks/nasabah/sales/useUpdateNasabah.js"
+import { useUpdateNasabah } from "../../../hooks/nasabah/sales/useUpdateNasabah.js";
+import { formatDate } from "../../../utils/formatDate";
 
 export default function LeadsTable({ data, totalLeads, role }) {
-  const currentRole = role || localStorage.getItem("role") || localStorage.getItem("user") || "sales";
+  const [searchParams] = useSearchParams();
+  const filterPrediksi = searchParams.get("prediksi");
+
+  const currentRole =
+    role ||
+    localStorage.getItem("role") ||
+    localStorage.getItem("user") ||
+    "sales";
 
   const { updateNasabah, isUpdating } = useUpdateNasabah();
 
@@ -33,35 +42,69 @@ export default function LeadsTable({ data, totalLeads, role }) {
     setSelected(row);
     setOpen(true);
   };
+
   const handleClose = () => {
     setOpen(false);
     setSelected(null);
   };
 
-  const rows = useMemo(() => (Array.isArray(data) ? data : []), [data]);
+  const rows = useMemo(() => {
+    if (!Array.isArray(data)) return [];
+
+    if (filterPrediksi === "yes" || filterPrediksi === "no") {
+      return data.filter(
+        (item) =>
+          String(item.prediksi_result).toLowerCase() === filterPrediksi
+      );
+    }
+    return data;
+  }, [data, filterPrediksi]);
 
   const columns = useMemo(() => {
     const base = [
       {
         accessorKey: "customer_name",
         header: "Customer Name",
-        cell: ({ row }) => <div className="font-medium text-slate-100">{row.original.customer_name}</div>,
+        cell: ({ row }) => (
+          <span className="font-medium text-slate-100">
+            {row.original.customer_name}
+          </span>
+        ),
       },
       {
         accessorKey: "contact_info",
         header: "Contact Info",
         cell: ({ row }) => {
           const raw = row.original.contact_info;
-          const number = `62${String(raw).replace(/^0/, "")}`; // pastikan format internasional
+          const number = `62${String(raw).replace(/^0/, "")}`;
           return (
             <a
               href={`https://wa.me/${number}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-sky-400 underline hover:text-sky-300"
+              className="text-sky-400 underline"
             >
               {`0${raw}`}
             </a>
+          );
+        },
+      },
+      {
+        accessorKey: "contacted",
+        header: "Contacted",
+        cell: ({ row }) => {
+          const val = row.original.contacted || "yet";
+          const isDone = val === "done";
+          return (
+            <span
+              className={`px-3 py-1 rounded-full text-xs border ${
+                isDone
+                  ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/40"
+                  : "bg-slate-500/10 text-slate-300 border-slate-500/40"
+              }`}
+            >
+              {val}
+            </span>
           );
         },
       },
@@ -71,8 +114,15 @@ export default function LeadsTable({ data, totalLeads, role }) {
         cell: ({ row }) => {
           const val = row.original.prediksi_result ?? "-";
           const isYes = String(val).toLowerCase() === "yes";
+
           return (
-            <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium ${isYes ? "bg-emerald-500/10 text-emerald-300 border border-emerald-500/40" : "bg-slate-500/10 text-slate-200 border border-slate-500/40"}`}>
+            <span
+              className={`inline-flex rounded-full px-3 py-1 text-xs font-medium border ${
+                isYes
+                  ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/40"
+                  : "bg-rose-500/10 text-rose-300 border-rose-500/40"
+              }`}
+            >
               {val}
             </span>
           );
@@ -81,88 +131,80 @@ export default function LeadsTable({ data, totalLeads, role }) {
       {
         accessorKey: "duration",
         header: "Duration",
-        cell: ({ row }) => <span className="text-sm text-slate-300">{row.original.duration ?? "-"}</span>,
+        cell: ({ row }) => row.original.duration ?? "-",
       },
     ];
 
-    // Show user_nip only for admin
-    if (currentRole === "admin") {
-      base.push({
-        accessorKey: "user_nip",
-        header: "User NIP",
-        cell: ({ row }) => <div className="w-max text-indigo-300 px-2 py-1 bg-indigo-500/10 border border-indigo-500/40 rounded">{row.original.user_nip}</div>,
-      });
-    }
-
-    // Show Action edit for sales (or you can allow admin too)
-    if (currentRole === "sales" || currentRole === "admin") {
+    if (currentRole === "sales") {
       base.push({
         id: "action",
         header: "Action",
         cell: ({ row }) => (
-          <div className="flex justify-center">
-            <button onClick={() => handleOpen(row.original)} className="text-sky-400 hover:text-sky-300">
-              <Edit2Icon />
-            </button>
-          </div>
+          <button
+            onClick={() => handleOpen(row.original)}
+            className="text-sky-400 hover:text-sky-300"
+          >
+            <Edit2Icon size={18} />
+          </button>
         ),
       });
     }
 
+    base.push({
+      id: "created_at",
+      header: "Date Created",
+      cell: ({ row }) => formatDate(row.original.created_at),
+    });
+
     return base;
   }, [currentRole]);
 
-  const table = useReactTable({ data: rows, columns, getCoreRowModel: getCoreRowModel() });
+  const table = useReactTable({
+    data: rows,
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+  });
 
-  // validation for update form
+  const today = new Date().toISOString().split("T")[0];
+
   const validationSchema = Yup.object({
     duration: Yup.number().required("Duration wajib"),
-    prediksi_result: Yup.string().oneOf(["yes", "no"]).required("Prediction wajib"),
+    prediksi_result: Yup.string().oneOf(["yes", "no"]).required(),
+    contacted: Yup.string().oneOf(["yet", "done"]).required(),
+    date_contact: Yup.date().max(today).nullable(),
   });
 
   return (
     <>
-      <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/80">
+      {/* TABLE */}
+      <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900">
         <table className="min-w-full text-sm">
           <thead>
             {table.getHeaderGroups().map((hg) => (
-              <tr key={hg.id} className="border-b border-slate-800 text-xs text-slate-400">
+              <tr key={hg.id}>
                 {hg.headers.map((h) => (
-                  <th key={h.id} className="px-6 py-3 text-left font-medium">
-                    {h.isPlaceholder ? null : flexRender(h.column.columnDef.header, h.getContext())}
+                  <th key={h.id} className="px-6 py-3 text-left text-xs">
+                    {flexRender(h.column.columnDef.header, h.getContext())}
                   </th>
                 ))}
               </tr>
             ))}
           </thead>
-
           <tbody>
             {table.getRowModel().rows.map((r) => (
-              <tr key={r.id} className="border-b border-slate-900 hover:bg-slate-800/60">
+              <tr key={r.id}>
                 {r.getVisibleCells().map((cell) => (
-                  <td key={cell.id} className="px-6 py-3 align-middle">
+                  <td key={cell.id} className="px-6 py-3">
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
                   </td>
                 ))}
               </tr>
             ))}
-
-            {table.getRowModel().rows.length === 0 && (
-              <tr>
-                <td colSpan={columns.length} className="px-6 py-6 text-center text-slate-400 text-sm">
-                  Tidak ada data yang sesuai filter.
-                </td>
-              </tr>
-            )}
           </tbody>
         </table>
-
-        <div className="px-6 py-3 text-xs text-slate-500 border-t border-slate-800">
-          Showing 1 - {rows.length} of {totalLeads ?? rows.length} leads
-        </div>
       </div>
 
-      {/* Edit Dialog */}
+      {/* MODAL */}
       <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm">
         <DialogTitle>Edit Nasabah</DialogTitle>
 
@@ -171,48 +213,78 @@ export default function LeadsTable({ data, totalLeads, role }) {
             initialValues={{
               duration: selected.duration ?? "",
               prediksi_result: selected.prediksi_result ?? "yes",
+              contacted: selected.contacted ?? "yet",
+              date_contact: selected.date_contact
+                ? selected.date_contact.split("T")[0]
+                : "",
             }}
             validationSchema={validationSchema}
-            onSubmit={(values, { setSubmitting }) => {
-              updateNasabah({ id: selected.id, ...values });
-              setSubmitting(false);
+            onSubmit={(values) => {
+              updateNasabah({
+                id: selected.id,
+                ...values,
+                date_contact: values.date_contact || null,
+              });
               handleClose();
             }}
           >
-            {({ values, handleChange, touched, errors }) => (
+            {({ values, handleChange }) => (
               <Form>
-                <DialogContent dividers>
+                <DialogContent>
                   <TextField
                     fullWidth
-                    margin="dense"
                     label="Duration"
                     name="duration"
                     type="number"
+                    margin="dense"
                     value={values.duration}
                     onChange={handleChange}
-                    error={touched.duration && Boolean(errors.duration)}
-                    helperText={touched.duration && errors.duration}
                   />
 
                   <TextField
                     select
                     fullWidth
-                    margin="dense"
-                    label="Prediction Result"
+                    label="Prediction"
                     name="prediksi_result"
+                    margin="dense"
                     value={values.prediksi_result}
                     onChange={handleChange}
-                    error={touched.prediksi_result && Boolean(errors.prediksi_result)}
-                    helperText={touched.prediksi_result && errors.prediksi_result}
                   >
                     <MenuItem value="yes">yes</MenuItem>
                     <MenuItem value="no">no</MenuItem>
                   </TextField>
+
+                  <TextField
+                    select
+                    fullWidth
+                    label="Contacted"
+                    name="contacted"
+                    margin="dense"
+                    value={values.contacted}
+                    onChange={handleChange}
+                    disabled={selected.contacted === "done"}
+                  >
+                    <MenuItem value="yet">yet</MenuItem>
+                    <MenuItem value="done">done</MenuItem>
+                  </TextField>
+
+                  <TextField
+                    fullWidth
+                    label="Contact Date"
+                    type="date"
+                    name="date_contact"
+                    margin="dense"
+                    value={values.date_contact}
+                    onChange={handleChange}
+                    InputLabelProps={{ shrink: true }}
+                  />
                 </DialogContent>
 
                 <DialogActions>
-                  <Button onClick={handleClose} color="inherit">Cancel</Button>
-                  <Button type="submit" disabled={isUpdating}>{isUpdating ? "Saving..." : "Save"}</Button>
+                  <Button onClick={handleClose}>Cancel</Button>
+                  <Button type="submit" disabled={isUpdating}>
+                    Save
+                  </Button>
                 </DialogActions>
               </Form>
             )}

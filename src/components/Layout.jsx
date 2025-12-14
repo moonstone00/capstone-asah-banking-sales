@@ -33,8 +33,6 @@ const menuItems = [
     children: [
       { label: 'Table', path: '/nasabah/table' },
       { label: 'Predict Data', path: '/nasabah/predict-data' }]
-    //   role === "admin" ? { label: 'Predict Data', path: '/nasabah/predict-data' } : null
-    // ].filter(Boolean),
   },
   { icon: Settings, label: 'Settings', path: '/Settings' },
 ];
@@ -169,10 +167,10 @@ export default function Layout({ children }) {
           {/* Header/Logo */}
           <div className="flex items-center justify-center h-20 border-b border-gray-200 dark:border-gray-700 px-4 flex-shrink-0">
             <img
-              src="https://placehold.co/100x40/09f/fff?text=Logo"
+              src="/assets/LogoSDTS.png"
               alt="Logo"
               className={`transition-all duration-300 object-contain ${
-                isSidebarOpen ? 'h-12 w-auto' : 'h-10 w-10'
+                isSidebarOpen ? 'h-10 w-auto' : 'h-10 w-10'
               }`}
             />
           </div>
@@ -325,7 +323,7 @@ export default function Layout({ children }) {
             <button
               type="button"
               onClick={handleLogout}
-              className="w-full flex items-center justify-center gap-2 px-4 py-1 bg-gradient-to-r from-[#d70eff] to-[#950ee4] text-white rounded-full transition-all duration-200 hover:shadow-lg cursor-pointer"
+              className="w-full flex items-center justify-center gap-2 px-4 py-1 bg-gradient-to-r from-[#36c9e1] to-[#089df3] text-white rounded-full transition-all duration-200 hover:shadow-lg cursor-pointer"
               title={!isSidebarOpen ? 'Logout' : ''}
             >
               <LogOut className="w-4 h-4" />

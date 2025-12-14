@@ -1,4 +1,3 @@
-// hooks/nasabah/admin/useTable.js
 import { useQuery } from "@tanstack/react-query";
 import { api } from "../../../api/fetchApi.js";
 

@@ -22,41 +22,43 @@ export default function LeadScoringDashboard({ dataNasabah: initialDataFromParen
   const [scoreFilter, setScoreFilter] = useState("All");
 
   const filteredLeads = useMemo(() => {
-    const arr = Array.isArray(dataNasabah) ? dataNasabah : [];
-    const s = (searchName || "").trim().toLowerCase();
+  const arr = Array.isArray(dataNasabah) ? dataNasabah : [];
+  const s = (searchName || "").trim().toLowerCase();
 
-    return arr.filter((item) => {
-      const pred = String(item.prediksi_result ?? "").toLowerCase();
+  return arr.filter((item) => {
+    const pred = String(item.prediksi_result ?? "").toLowerCase();
 
-      // SALES hanya boleh melihat prediksi_result = yes
-      if (role === "sales" && pred !== "yes") return false;
+    // ❌ BLOKIR INI DIHAPUS
+    // if (role === "sales" && pred !== "yes") return false;
 
-      // SEARCH
-      if (s) {
-        const matchName = String(item.customer_name ?? "").toLowerCase().includes(s);
-        const matchContact = String(item.contact_info ?? "").toLowerCase().includes(s);
-        const matchPred = pred.includes(s);
+    // SEARCH
+    if (s) {
+      const matchName = String(item.customer_name ?? "").toLowerCase().includes(s);
+      const matchContact = String(item.contact_info ?? "").toLowerCase().includes(s);
+      const matchPred = pred.includes(s);
 
-        if (role === "sales") {
-          if (!matchName && !matchContact) return false;
-        } else {
-          if (!matchName && !matchContact && !matchPred) return false;
-        }
+      if (role === "sales") {
+        // sales tetap tidak search berdasarkan prediction (opsional)
+        if (!matchName && !matchContact) return false;
+      } else {
+        if (!matchName && !matchContact && !matchPred) return false;
       }
+    }
 
-      // STATUS filter
-      if (statusFilter !== "All") {
-        if (String(item.status ?? "") !== statusFilter) return false;
-      }
+    // STATUS filter
+    if (statusFilter !== "All") {
+      if (String(item.status ?? "") !== statusFilter) return false;
+    }
 
-      // SCORE filter
-      if (scoreFilter !== "All") {
-        if (String(item.prediksi_result ?? "") !== scoreFilter) return false;
-      }
+    // SCORE / PREDICTION filter
+    if (scoreFilter !== "All") {
+      if (String(item.prediksi_result ?? "") !== scoreFilter) return false;
+    }
 
-      return true;
-    });
-  }, [dataNasabah, searchName, statusFilter, scoreFilter, role]);
+    return true;
+  });
+}, [dataNasabah, searchName, statusFilter, scoreFilter, role]);
+
 
   return (
     <div className="mb-6 flex flex-col gap-4 rounded-2xl bg-deposito text-slate-100 px-8 py-8">

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo } from "react";
 import {
   LineChart,
   Line,
@@ -8,157 +8,161 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-} from 'recharts';
-import { DatePicker } from '@mui/x-date-pickers/DatePicker';
-import { LocalizationProvider } from '@mui/x-date-pickers/LocalizationProvider';
-import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
-import dayjs from 'dayjs';
-import { Box, Typography } from '@mui/material';
-
-const generateData = (year) => {
-  const monthlyData = [
-    { name: 'Jan', ambil: 35, tidakAmbil: 20 },
-    { name: 'Feb', ambil: 42, tidakAmbil: 30 },
-    { name: 'Mar', ambil: 38, tidakAmbil: 32 },
-    { name: 'Apr', ambil: 50, tidakAmbil: 45 },
-    { name: 'Mei', ambil: 65, tidakAmbil: 55 },
-    { name: 'Jun', ambil: 48, tidakAmbil: 40 },
-    { name: 'Jul', ambil: 55, tidakAmbil: 45 },
-    { name: 'Agu', ambil: 60, tidakAmbil: 50 },
-    { name: 'Sep', ambil: 52, tidakAmbil: 44 },
-    { name: 'Okt', ambil: 45, tidakAmbil: 38 },
-    { name: 'Nov', ambil: 58, tidakAmbil: 48 },
-    { name: 'Des', ambil: 62, tidakAmbil: 52 },
-  ];
-  return monthlyData.map((item) => ({
-    ...item,
-    year,
-  }));
-};
+} from "recharts";
+import { DatePicker } from "@mui/x-date-pickers/DatePicker";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import dayjs from "dayjs";
+import { Box, Typography } from "@mui/material";
+import { useChartYear } from "../../../hooks/dashboard/useChartYear";
 
 const DepositChart = () => {
   const defaultYear = new Date().getFullYear().toString();
   const [selectedYear, setSelectedYear] = useState(defaultYear);
 
-  const data = useMemo(() => generateData(selectedYear), [selectedYear]);
+  const role =
+    localStorage.getItem("role") ||
+    localStorage.getItem("user") ||
+    "sales";
 
+  const isAdmin = role === "admin";
+
+  const { data: nasabahData, isLoading } = useChartYear(selectedYear);
+
+  // Transform bulanan
+  const chartData = useMemo(() => {
+    if (!Array.isArray(nasabahData)) return [];
+
+    // Inisialisasi Jan–Des
+    const monthly = Array.from({ length: 12 }, (_, i) => ({
+      name: dayjs().month(i).format("MMM"),
+      ambil: 0,
+      tidakAmbil: 0,
+    }));
+
+    nasabahData.forEach((item) => {
+      // ADMIN → created_at | SALES → date_contact
+      const dateSource = isAdmin
+        ? item.created_at
+        : item.date_contact;
+
+      if (!dateSource) return;
+
+      const monthIndex = dayjs(dateSource).month(); // 0–11
+      if (monthIndex < 0 || monthIndex > 11) return;
+
+      if (item.prediksi_result === "yes") {
+        monthly[monthIndex].ambil += 1;
+      } else if (item.prediksi_result === "no") {
+        monthly[monthIndex].tidakAmbil += 1;
+      }
+    });
+
+    return monthly;
+  }, [nasabahData, isAdmin]);
+
+  // Style DatePicker
   const textFieldSx = {
-   
-    '& .MuiInputBase-root': {
-      color: '#fff', 
-      borderColor: '#555', 
-      '&:hover fieldset': {
-        borderColor: '#888',
+    "& .MuiInputBase-root": {
+      color: "#f1f1f1",
+      "& .MuiOutlinedInput-notchedOutline": {
+        borderColor: "#f1f1f1 !important",
       },
-      '&.Mui-focused fieldset': {
-        borderColor: '#fff',
+      "&:hover .MuiOutlinedInput-notchedOutline": {
+        borderColor: "#f1f1f1 !important",
+      },
+      "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+        borderColor: "#f1f1f1 !important",
       },
     },
-    '& .MuiInputLabel-root': {
-        color: '#fff',
+    "& .MuiInputLabel-root": { 
+      color: "#f1f1f1 !important",
     },
-    '& .MuiSvgIcon-root': {
-        color: '#fff', 
+    "& .MuiSvgIcon-root": { 
+      color: "#f1f1f1 !important",
     },
   };
 
   return (
     <Box
       sx={{
-        width: '100%',
-        height: 450,
+        width: "100%",
+        height: 530,
         padding: 3,
-        backgroundColor: '#161c32', 
+        backgroundColor: "#161c32",
         borderRadius: 2,
-        color: '#fff', 
-        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.4)',
+        color: "#fff",
+        boxShadow: "0 4px 12px rgba(0,0,0,0.4)",
       }}
     >
-      {/* Header dan Date Picker */}
       <Box
         sx={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
           marginBottom: 3,
         }}
       >
-        <Typography variant="h5" component="div" sx={{ color: '#fff', fontWeight: 'bold' }}>
-          Nasabah Deposito ({selectedYear})
+        <Typography variant="h5" fontWeight="bold">
+          Year Alerts ({selectedYear})
         </Typography>
 
-        {/* Date Picker di Kanan Atas */}
-        <Box sx={{ width: 150 }}>
+        <Box sx={{ width: 160 }}>
           <LocalizationProvider dateAdapter={AdapterDayjs}>
             <DatePicker
               views={["year"]}
               label="Pilih Tahun"
-              value={selectedYear ? dayjs(selectedYear, "YYYY") : null}
+              value={dayjs(selectedYear, "YYYY")}
               onChange={(newValue) => {
-                if (newValue) {
-                  setSelectedYear(newValue.year().toString());
-                } else {
-                  setSelectedYear(defaultYear);
-                }
+                setSelectedYear(
+                  newValue ? newValue.year().toString() : defaultYear
+                );
               }}
               slotProps={{
                 textField: {
-                  fullWidth: true,
                   size: "small",
+                  fullWidth: true,
                   sx: textFieldSx,
-                  placeholder: defaultYear,
                 },
               }}
+              
             />
           </LocalizationProvider>
         </Box>
       </Box>
 
-      {/* --- Bagian Grafik --- */}
       <ResponsiveContainer width="100%" height="85%">
-        <LineChart
-          data={data}
-          margin={{
-            top: 5,
-            right: 30,
-            left: 0,
-            bottom: 5,
-          }}
-        >
-          {/* Grid seperti di gambar (sedikit transparan) */}
+        <LineChart data={chartData}>
           <CartesianGrid strokeDasharray="3 3" stroke="#444" />
-          
-          {/* Sumbu X (Bulan) */}
-          <XAxis dataKey="name" stroke="#999" />
-          
-          {/* Sumbu Y (Jumlah Nasabah) */}
-          <YAxis stroke="#999" domain={[0, 90]} /> {/* Domain y-axis sesuai gambar (0 sampai 90) */}
-          
+          <XAxis dataKey="name" stroke="#aaa" />
+          <YAxis stroke="#aaa" />
           <Tooltip
-            contentStyle={{ backgroundColor: '#2a2a44', border: '1px solid #555' }}
+            contentStyle={{
+              backgroundColor: "#1e2440",
+              border: "1px solid #555",
+              color: "#fff",
+            }}
           />
-          
-          <Legend wrapperStyle={{ paddingTop: '10px' }} />
+          <Legend />
 
           <Line
             type="monotone"
             dataKey="ambil"
-            name="Mengambil Deposito" // Nama untuk legend
-            stroke="#66b2ff" // Warna Biru Muda
+            name="Mengambil Deposito"
+            stroke="#36c9e1"
             strokeWidth={2}
             dot={false}
-            activeDot={{ r: 6, fill: '#66b2ff', stroke: '#fff', strokeWidth: 2 }}
           />
 
+          {/* NO = MERAH */}
           <Line
             type="monotone"
             dataKey="tidakAmbil"
-            name="Tidak Mengambil Deposito" // Nama untuk legend
-            stroke="#ff99cc" // Warna Ungu/Pink
+            name="Tidak Mengambil Deposito"
+            stroke="#089df3"
             strokeWidth={2}
-            strokeDasharray="5 5" // Garis putus-putus
+            strokeDasharray="5 5"
             dot={false}
-            activeDot={{ r: 6, fill: '#ff99cc', stroke: '#fff', strokeWidth: 2 }}
           />
         </LineChart>
       </ResponsiveContainer>

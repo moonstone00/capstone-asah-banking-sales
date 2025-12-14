@@ -7,8 +7,8 @@ export function useUpdateNasabah() {
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
-    mutationFn: async ({ id, duration, prediksi_result }) => {
-      const res = await api.put(`/nasabah/${id}`, { duration, prediksi_result });
+    mutationFn: async ({ id, duration, prediksi_result, date_contact, contacted }) => {
+      const res = await api.put(`/nasabah/${id}`, { duration, prediksi_result, date_contact, contacted });
       return res.data;
     },
     onSuccess: () => {

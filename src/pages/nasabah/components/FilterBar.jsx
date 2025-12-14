@@ -1,6 +1,3 @@
-// components/FilterBar.jsx
-import React from "react";
-
 export default function FilterBar({
   search,
   onSearchChange,
@@ -20,7 +17,7 @@ export default function FilterBar({
             </span>
             <input
               type="text"
-              placeholder="Search (name / contact / prediction - depending on role)"
+              placeholder="Search Name / Contact"
               value={search}
               onChange={(e) => onSearchChange(e.target.value)}
               className="w-full rounded-full bg-slate-950/60 border border-slate-700 pl-9 pr-4 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/60"
