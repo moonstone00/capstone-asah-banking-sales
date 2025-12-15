@@ -28,9 +28,6 @@ export default function LeadScoringDashboard({ dataNasabah: initialDataFromParen
   return arr.filter((item) => {
     const pred = String(item.prediksi_result ?? "").toLowerCase();
 
-    // ❌ BLOKIR INI DIHAPUS
-    // if (role === "sales" && pred !== "yes") return false;
-
     // SEARCH
     if (s) {
       const matchName = String(item.customer_name ?? "").toLowerCase().includes(s);

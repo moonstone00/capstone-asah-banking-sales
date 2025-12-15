@@ -341,19 +341,20 @@ export default function LeadsTable({ data, totalLeads, role }) {
                     value={values.date_contact}
                     onChange={handleChange}
                     InputLabelProps={{ 
+                      shrink: true, 
                       style: { color: "#f1f1f1" } 
                     }}
                     InputProps={{
-                      style: { color: "#f1f1f1" }, // teks input
+                      style: { color: "#f1f1f1" },
                       sx: {
                         "& .MuiOutlinedInput-notchedOutline": {
-                          borderColor: "#f1f1f1", // border normal
+                          borderColor: "#f1f1f1",
                         },
                         "&:hover .MuiOutlinedInput-notchedOutline": {
-                          borderColor: "#f1f1f1", // border saat hover
+                          borderColor: "#f1f1f1",
                         },
                         "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-                          borderColor: "#f1f1f1", // border saat fokus
+                          borderColor: "#f1f1f1",
                         },
                       },
                     }}

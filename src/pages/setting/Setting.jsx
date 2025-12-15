@@ -1,65 +1,69 @@
-// src/pages/setting/Setting.jsx
-import React, { useCallback, useState } from "react";
-import ProfileCard from "../../pages/setting/components/ProfileCard";
-import PasswordCard from "../../pages/setting/components/PasswordCard";
-import { settingProfile } from "../../api/fetchApi"; // axios version
-import axios from "axios";
+import React, { useState, useEffect } from "react";
+import AlertSnackbar from "../../components/AlertSnackbar";
+import { useSetting } from "../../hooks/useSetting/useSetting";
+import PasswordCard from "./components/PasswordCard";
+import ProfileCard from "./components/ProfileCard";
 
-export default function AccountSettings() {
+export default function Setting() {
+  const { profileData, isProfileLoading, updateProfile, updatePassword, refetchProfile } = useSetting();
+  const [alert, setAlert] = useState({ open: false, message: "", severity: "success" });
   const [loading, setLoading] = useState(false);
 
-  const handleUpdateProfile = useCallback(async (payload) => {
-    setLoading(true);
+  const handleUpdateProfile = async (values) => {
     try {
-      // pastikan payload: { fullname, name, email }
-      // jika backend method PUT ubah settingProfile ke api.put
-      const data = await settingProfile(payload);
-      alert("Profile updated successfully");
-      console.log("Profile update response:", data);
-      window.dispatchEvent(new Event('profileUpdated'));
-      // update UI jika perlu
-      return data;
+      setLoading(true);
+      await updateProfile.mutateAsync(values);
+      setAlert({ open: true, message: "Profile updated successfully", severity: "success" });
+      refetchProfile();
     } catch (err) {
-      console.error("Error updating profile:", err?.response?.data || err.message);
-      alert("Gagal update profile: " + (err?.response?.data?.message || err.message));
-      throw err;
+      setAlert({ open: true, message: err?.response?.data?.message || "Failed to update profile", severity: "error" });
     } finally {
       setLoading(false);
     }
-  }, []);
+  };
 
-  const handleUpdatePassword = async (payload) => {
+  const handleUpdatePassword = async (values) => {
     try {
-      await axios.put(
-        "/api/settings/change-password",
-        {
-          currentPassword: payload.currentPassword,
-          newPassword: payload.newPassword,
-          confirmPassword: payload.newPassword, // jika backend butuh
-        },
-        { withCredentials: true }
-      );
-
-      alert("Password updated successfully!");
-    } catch (error) {
-      console.error(error);
-      alert("Failed to update password");
+      setLoading(true);
+      await updatePassword.mutateAsync(values);
+      setAlert({ open: true, message: "Password updated successfully", severity: "success" });
+    } catch (err) {
+      setAlert({ open: true, message: err?.response?.data?.message || "Failed to update password", severity: "error" });
+    } finally {
+      setLoading(false);
     }
   };
-  
+
+  if (isProfileLoading) return <p className="text-white">Loading...</p>;
+
   return (
     <>
       <header className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-semibold">Setting</h1>
+        <h1 className="text-2xl text-slate-100 font-semibold">Setting</h1>
       </header>
+
       <div className="bg-slate-950 p-8 rounded-2xl text-slate-100">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-            <ProfileCard onUpdate={handleUpdateProfile} loading={loading} />
-            <PasswordCard onUpdate={handleUpdatePassword} loading={loading}/>
+            <ProfileCard
+              onUpdate={handleUpdateProfile}
+              loading={loading}
+              initialData={profileData} // <- prefill data
+            />
+            <PasswordCard
+              onUpdate={handleUpdatePassword}
+              loading={loading}
+            />
           </div>
         </div>
       </div>
+
+      <AlertSnackbar
+        open={alert.open}
+        message={alert.message}
+        severity={alert.severity}
+        onClose={() => setAlert({ ...alert, open: false })}
+      />
     </>
   );
 }
