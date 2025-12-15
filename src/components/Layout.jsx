@@ -172,7 +172,7 @@ export default function Layout({ children }) {
 
   return (
     <div className={`min-h-screen ${isDarkMode ? "dark" : ""}`}>
-      <div className="bg-main min-h-screen text-main transition-colors">
+      <div className="min-h-screen bg-gray-50 dark:bg-[#121526] transition-colors duration-200">
         <div
           id="sidebar"
           className={`${
@@ -189,10 +189,10 @@ export default function Layout({ children }) {
         >
           <div className="flex items-center justify-center h-20 border-b border-gray-200 dark:border-gray-700 px-4 flex-shrink-0">
             <img
-              src="..\src\img\SDTSLogo.png"
+              src="..\src\img\LogoSDTS.png"
               alt="Logo"
               className={`transition-all duration-300 object-contain ${
-                isSidebarOpen ? "h-40 w-auto" : "h-14 w-14"
+                isSidebarOpen ? "h-12 w-auto" : "h-10 w-10"
               }`}
             />
           </div>
@@ -315,13 +315,11 @@ export default function Layout({ children }) {
             <button
               type="button"
               onClick={handleLogout}
-              className="w-full flex items-center justify-center gap-2 px-4 py-1 bg-gradient-to-r from-[#d70eff] to-[#950ee4] text-white rounded-full transition-all duration-200 hover:shadow-lg cursor-pointer"
-              title={!isSidebarOpen ? "Logout" : ""}
+              className="w-full flex items-center justify-center gap-2 px-4 py-1 bg-gradient-to-r from-[#36c9e1] to-[#089df3] text-white rounded-full transition-all duration-200 hover:shadow-lg cursor-pointer"
+              title={!isSidebarOpen ? 'Logout' : ''}
             >
               <LogOut className="w-4 h-4" />
-              {isSidebarOpen && (
-                <span className="text-xs font-medium">Logout</span>
-              )}
+              {isSidebarOpen && <span className="text-xs font-medium">Logout</span>}
             </button>
           </div>
 

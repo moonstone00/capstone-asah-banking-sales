@@ -1,84 +1,83 @@
 import React, { useState } from "react";
 
 export default function ProfileCard({ onUpdate, loading = false }) {
-  const [fullName, setFullname] = useState("");
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
+const [fullName, setFullname] = useState("");
+const [name, setName] = useState("");
+const [email, setEmail] = useState("");
 
-  const handleSave = () => {
-    onUpdate?.({ fullname: fullName, name, email });
-  };
+const handleSave = () => {
+const payload = { fullname: fullName, name, email };
+if (onUpdate) onUpdate(payload);
+};
 
-  const Field = ({ id, label, value, onChange, type = "text" }) => (
-    <div className="relative mb-6">
+return ( <div className="w-full"> <h3 className="mb-3 text-sm text-slate-300">Profile</h3>
+
+  <div className="bg-slate-900/80 p-6 rounded-xl border border-slate-800">
+    <div className="relative rounded border border-slate-700 bg-slate-900/80 mb-6 pt-3">
       <input
-        id={id}
-        type={type}
-        placeholder=" "
-        value={value}
-        onChange={onChange}
-        className="
-          peer w-full h-11 px-4
-          rounded-lg
-          bg-slate-950/70
-          border border-slate-700
-          text-slate-100
-          placeholder-transparent
-          focus:outline-none
-          focus:border-cyan-500
-          focus:ring-1 focus:ring-cyan-500/40
-        "
+        id="fullname"
+        placeholder=" "                
+        value={fullName}
+        onChange={(e) => setFullname(e.target.value)}
+        className="peer w-full h-10 px-3 bg-transparent text-slate-100 placeholder-transparent focus:outline-none"
       />
+
       <label
-        htmlFor={id}
-        className="
-          absolute left-3 top-0 -translate-y-1/2
-          px-1 text-xs
-          text-slate-400 bg-slate-950
-          transition-all
-          peer-placeholder-shown:top-1/2
-          peer-placeholder-shown:text-sm
-          peer-placeholder-shown:text-slate-500
-          peer-placeholder-shown:-translate-y-1/2
-          peer-focus:top-0
-          peer-focus:text-xs
-          peer-focus:text-cyan-400
-        "
-      >
-        {label}
+        htmlFor="fullname"
+        className={
+          "absolute left-3 transition-all duration-150 px-1 pointer-events-none " +
+          "top-0 -translate-y-1/2 text-xs text-slate-400 bg-slate-900/80 " +
+          "peer-placeholder-shown:top-3 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:text-sm peer-placeholder-shown:bg " +
+          "peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[#0077b6] peer-focus:text-xs"}>
+        Fullname
       </label>
     </div>
-  );
 
-  return (
-    <div className="w-full">
-      <h3 className="mb-4 text-sm font-medium text-slate-300">
-        Profile Information
-      </h3>
+    <div className="relative rounded border border-slate-700 bg-slate-900/80 mb-6 pt-3">
+      <input
+        id="username"
+        placeholder=" "
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        className="peer w-full h-10 px-3 bg-transparent text-slate-100 placeholder-transparent focus:outline-none"
+      />
+      <label
+        htmlFor="username"
+        className={
+          "absolute left-3 transition-all duration-150 px-1 pointer-events-none " +
+          "top-0 -translate-y-1/2 text-xs text-slate-400 bg-slate-900/80 " +
+          "peer-placeholder-shown:top-3 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:text-sm peer-placeholder-shown:bg " +
+          "peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[#0077b6] peer-focus:text-xs"
+        }
+      >
+        Username
+      </label>
+    </div>
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/70 backdrop-blur p-6 shadow-lg">
-        <Field
-          id="fullname"
-          label="Full Name"
-          value={fullName}
-          onChange={(e) => setFullname(e.target.value)}
-        />
-        <Field
-          id="username"
-          label="Username"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
-        <Field
-          id="email"
-          label="Email"
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-      </div>
+    <div className="relative rounded border border-slate-700 bg-slate-900/80 mb-2 pt-3">
+      <input
+        id="email"
+        type="email"
+        placeholder=" "
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        className="peer w-full h-10 px-3 bg-transparent text-slate-100 placeholder-transparent focus:outline-none"
+      />
+      <label
+        htmlFor="email"
+        className={
+          "absolute left-3 transition-all duration-150 px-1 pointer-events-none " +
+          "top-0 -translate-y-1/2 text-xs text-slate-400 bg-slate-900/80 " +
+          "peer-placeholder-shown:top-3 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:text-sm peer-placeholder-shown:bg " +
+          "peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[#0077b6] peer-focus:text-xs"
+        }
+      >
+        Email
+      </label>
+    </div>
+  </div>
 
-      <div className="mt-5 flex justify-center">
+  <div className="flex justify-center mt-4">
         <button
           onClick={handleSave}
           disabled={loading}
@@ -92,9 +91,11 @@ export default function ProfileCard({ onUpdate, loading = false }) {
             shadow-lg shadow-cyan-500/20
           "
         >
-          {loading ? "Saving..." : "Save Profile"}
+          {loading ? "Saving..." : "Update Password"}
         </button>
-      </div>
-    </div>
-  );
+  </div>
+</div>
+
+
+);
 }

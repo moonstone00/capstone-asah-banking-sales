@@ -50,7 +50,7 @@ export default function AccountSettings() {
   return (
     <>
       <header className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-semibold">Setting</h1>
+        <h1 className="text-2xl text-slate-100 font-semibold">Setting</h1>
       </header>
       <div className="bg-slate-950 p-8 rounded-2xl text-slate-100">
         <div className="max-w-7xl mx-auto">

@@ -15,101 +15,101 @@ export default function PasswordCard({ onUpdate, loading = false }) {
       alert("New password and confirm password must match");
       return;
     }
-    onUpdate?.({ currentPassword, newPassword, confirmPassword });
+    const payload = { currentPassword, newPassword, confirmPassword };
+    if (onUpdate) onUpdate(payload);
   };
-
-  const Field = ({
-    id,
-    label,
-    value,
-    onChange,
-    show,
-    setShow,
-  }) => (
-    <div className="relative mb-6">
-      <input
-        id={id}
-        type={show ? "text" : "password"}
-        placeholder=" "
-        value={value}
-        onChange={onChange}
-        className="
-          peer w-full h-11 px-4 pr-11
-          rounded-lg
-          bg-slate-950/70
-          border border-slate-700
-          text-slate-100
-          placeholder-transparent
-          focus:outline-none
-          focus:border-cyan-500
-          focus:ring-1 focus:ring-cyan-500/40
-        "
-      />
-      <label
-        htmlFor={id}
-        className="
-          absolute left-3 top-0 -translate-y-1/2
-          px-1 text-xs
-          text-slate-400 bg-slate-950
-          transition-all
-          peer-placeholder-shown:top-1/2
-          peer-placeholder-shown:text-sm
-          peer-placeholder-shown:text-slate-500
-          peer-placeholder-shown:-translate-y-1/2
-          peer-focus:top-0
-          peer-focus:text-xs
-          peer-focus:text-cyan-400
-        "
-      >
-        {label}
-      </label>
-
-      <button
-        type="button"
-        onClick={() => setShow(!show)}
-        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyan-400"
-      >
-        {show ? <Eye size={18} /> : <EyeOff size={18} />}
-      </button>
-    </div>
-  );
 
   return (
     <div className="w-full">
-      <h3 className="mb-4 text-sm font-medium text-slate-300">
-        Change Password
-      </h3>
+      <h3 className="mb-3 text-sm text-slate-300">Password</h3>
 
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/70 backdrop-blur p-6 shadow-lg">
-        <Field
-          id="currentPassword"
-          label="Current Password"
-          value={currentPassword}
-          onChange={(e) => setCurrentPassword(e.target.value)}
-          show={showCurrent}
-          setShow={setShowCurrent}
-        />
+      <div className="bg-slate-900/80 p-6 rounded-xl border border-slate-800">
+        <div className="relative rounded border border-slate-700 bg-slate-900/80 mb-6 pt-3">
+          <input
+            id="currentPassword"
+            type={showCurrent ? "text" : "password"}
+            placeholder=" "
+            value={currentPassword}
+            onChange={(e) => setCurrentPassword(e.target.value)}
+            className="peer w-full h-10 px-3 pr-10 bg-transparent text-slate-100 placeholder-transparent focus:outline-none"
+          />
+          <label
+            htmlFor="currentPassword"
+            className={
+              "absolute left-3 transition-all duration-150 px-1 pointer-events-none " +
+              "top-0 -translate-y-1/2 text-xs text-slate-400 bg-slate-900/80 " +
+              "peer-placeholder-shown:top-3 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:text-sm peer-placeholder-shown:bg " +
+              "peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[#0077b6] peer-focus:text-xs"
+            }
+          >
+            Current Password
+          </label>
+          <span 
+            onClick={() => setShowCurrent(!showCurrent)} 
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 cursor-pointer"
+          >
+            {showCurrent ? <Eye size={18} /> : <EyeOff size={18} />}
+          </span>
+        </div>
 
-        <Field
-          id="newPassword"
-          label="New Password"
-          value={newPassword}
-          onChange={(e) => setNewPassword(e.target.value)}
-          show={showNew}
-          setShow={setShowNew}
-        />
+        <div className="relative rounded border border-slate-700 bg-slate-900/80 mb-6 pt-3">
+          <input
+            id="newPassword"
+            type={showNew ? "text" : "password"}
+            placeholder=" "
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+            className="peer w-full h-10 px-3 pr-10 bg-transparent text-slate-100 placeholder-transparent focus:outline-none"
+          />
+          <label
+            htmlFor="newPassword"
+            className={
+              "absolute left-3 transition-all duration-150 px-1 pointer-events-none " +
+              "top-0 -translate-y-1/2 text-xs text-slate-400 bg-slate-900/80 " +
+              "peer-placeholder-shown:top-3 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:text-sm peer-placeholder-shown:bg " +
+              "peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[#0077b6] peer-focus:text-xs"
+            }
+          >
+            New Password
+          </label>
+          <span 
+            onClick={() => setShowNew(!showNew)} 
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 cursor-pointer"
+          >
+            {showNew ? <Eye size={18} /> : <EyeOff size={18} />}
+          </span>
+        </div>
 
-        <Field
-          id="confirmPassword"
-          label="Confirm Password"
-          value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
-          show={showConfirm}
-          setShow={setShowConfirm}
-        />
+        <div className="relative rounded border border-slate-700 bg-slate-900/80 mb-2 pt-3">
+          <input
+            id="confirmPassword"
+            type={showConfirm ? "text" : "password"}
+            placeholder=" "
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
+            className="peer w-full h-10 px-3 pr-10 bg-transparent text-slate-100 placeholder-transparent focus:outline-none"
+          />
+          <label
+            htmlFor="confirmPassword"
+            className={
+              "absolute left-3 transition-all duration-150 px-1 pointer-events-none " +
+              "top-0 -translate-y-1/2 text-xs text-slate-400 bg-slate-900/80 " +
+              "peer-placeholder-shown:top-3 peer-placeholder-shown:translate-y-0 peer-placeholder-shown:text-sm peer-placeholder-shown:bg " +
+              "peer-focus:top-0 peer-focus:-translate-y-1/2 peer-focus:text-[#0077b6] peer-focus:text-xs"
+            }
+          >
+            Confirm Password
+          </label>
+          <span 
+            onClick={() => setShowConfirm(!showConfirm)} 
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 cursor-pointer"
+          >
+            {showConfirm ? <Eye size={18} /> : <EyeOff size={18} />}
+          </span>
+        </div>
       </div>
 
-      <div className="mt-5 flex justify-center">
+      <div className="flex justify-center mt-4">
         <button
           onClick={handleUpdate}
           disabled={loading}
