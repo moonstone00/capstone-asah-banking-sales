@@ -10,7 +10,7 @@ Documentation and supporting assets for project review and submission purposes.
 This repository is the Capstone Project in [Asah Dicoding](https://www.dicoding.com/asah) 2025. This application helps sales to avoid contacting random customers and contact customers whoe are likely to take desposits.  
 
 ## Our Team
-| Name                            | Bangkit-ID    | Path                     |
+| Name                            | Asah-ID       | Path                     |
 | -------------                   | ------------- | ------------------------ |
 | Andreas Rameladi                | M891D5Y0219   | Machine Learning         |
 | Fauzi Hendrawan                 | M891D5Y0622   | Machine Learning         |
@@ -45,10 +45,9 @@ Berikut penjelasan dari component yang ada pada dashboard:
 - Unggah File Excel: Pada form ini admin bisa langsung memasukkan file dengna ekstensi csv. Nantinya admin tidak perlu melakukan input data satu per satu secara berulang - ulang.
   
 ## 📸 Screenshots
-||||
-|:----------------------------------------:|:-----------------------------------------:|:-----------------------------------------: |
-| ![](/assets/ss-login.png) | ![](/assets/ss-dashboard.png) | ![](/assets/table-admin.png) |
-| ![](/assets/table-sales.png) | ![](/assets/form-data.png) | ![](/assets/ss-predictdata.png) |
+|||||
+|:----------------------------------------:|:-----------------------------------------:|:-----------------------------------------: | :-----------------------------------------: |
+| ![](/assets/landing-page.png) | ![](/assets/ss-login.png) | ![](/assets/ss-dashboard.png) | ![](/assets/table-admin.png) |![](/assets/table-sales.png) | ![](/assets/ss-predictdata.png) | ![](/assets/form-data.png) | ![](/assets/settings.png) |
 
 ## Built With 🛠
 
