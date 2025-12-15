@@ -47,7 +47,8 @@ Berikut penjelasan dari component yang ada pada dashboard:
 ## 📸 Screenshots
 |||||
 |:----------------------------------------:|:-----------------------------------------:|:-----------------------------------------: | :-----------------------------------------: |
-| ![](/assets/landing-page.png) | ![](/assets/ss-login.png) | ![](/assets/ss-dashboard.png) | ![](/assets/table-admin.png) | ![](/assets/table-sales.png) | ![](/assets/ss-predictdata.png) | ![](/assets/form-data.png) | ![](/assets/settings.png) |
+| ![](/assets/landing-page.png) | ![](/assets/ss-login.png) | ![](/assets/ss-dashboard.png) | ![](/assets/table-admin.png) 
+| ![](/assets/table-sales.png) | ![](/assets/ss-predictdata.png) | ![](/assets/form-data.png) | ![](/assets/settings.png) |
 
 ## Built With 🛠
 
