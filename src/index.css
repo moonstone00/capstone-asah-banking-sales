@@ -1,5 +1,37 @@
 @import "tailwindcss";
 
+:root {
+  --bg-main: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-sidebar: #ffffff;
+
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+
+  --border-main: #e5e7eb;
+}
+
+html.dark {
+  --bg-main: #0f172a;
+  --bg-card: #1e293b;
+  --bg-sidebar: #161b2e;
+
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+
+  --border-main: #334155;
+}
+
 .bg-deposito {
   background-color: #161c32;
+}
+
+/* Disable browser built-in password reveal icon */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
+
+input[type="password"]::-webkit-textfield-decoration-container {
+  display: none;
 }

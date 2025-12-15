@@ -1,49 +1,98 @@
 import React, { useState } from "react";
 
-export default function ProfileCard({ onSave }) {
-  const [fullname, setFullname] = useState("");
+export default function ProfileCard({ onUpdate, loading = false }) {
+  const [fullName, setFullname] = useState("");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
 
   const handleSave = () => {
-    const payload = { fullname, name, email };
-    console.log("Save profile:", payload);
-    if (onSave) onSave(payload);
+    onUpdate?.({ fullname: fullName, name, email });
   };
+
+  const Field = ({ id, label, value, onChange, type = "text" }) => (
+    <div className="relative mb-6">
+      <input
+        id={id}
+        type={type}
+        placeholder=" "
+        value={value}
+        onChange={onChange}
+        className="
+          peer w-full h-11 px-4
+          rounded-lg
+          bg-slate-950/70
+          border border-slate-700
+          text-slate-100
+          placeholder-transparent
+          focus:outline-none
+          focus:border-cyan-500
+          focus:ring-1 focus:ring-cyan-500/40
+        "
+      />
+      <label
+        htmlFor={id}
+        className="
+          absolute left-3 top-0 -translate-y-1/2
+          px-1 text-xs
+          text-slate-400 bg-slate-950
+          transition-all
+          peer-placeholder-shown:top-1/2
+          peer-placeholder-shown:text-sm
+          peer-placeholder-shown:text-slate-500
+          peer-placeholder-shown:-translate-y-1/2
+          peer-focus:top-0
+          peer-focus:text-xs
+          peer-focus:text-cyan-400
+        "
+      >
+        {label}
+      </label>
+    </div>
+  );
 
   return (
     <div className="w-full">
-      <h3 className="mb-3 text-sm text-slate-300">Profile</h3>
+      <h3 className="mb-4 text-sm font-medium text-slate-300">
+        Profile Information
+      </h3>
 
-      <div className="bg-slate-900/80 p-6 rounded-xl border border-slate-800">
-        <label className="block text-xs text-slate-400 mb-2">Fullname</label>
-        <input
-          value={fullname}
+      <div className="rounded-2xl border border-slate-800 bg-slate-900/70 backdrop-blur p-6 shadow-lg">
+        <Field
+          id="fullname"
+          label="Full Name"
+          value={fullName}
           onChange={(e) => setFullname(e.target.value)}
-          className="w-full mb-4 h-9 px-3 bg-slate-950/60 border border-slate-700 rounded text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500/50"
         />
-
-        <label className="block text-xs text-slate-400 mb-2">Name</label>
-        <input
+        <Field
+          id="username"
+          label="Username"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full mb-4 h-9 px-3 bg-slate-950/60 border border-slate-700 rounded text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500/50"
         />
-
-        <label className="block text-xs text-slate-400 mb-2">Email</label>
-        <input
+        <Field
+          id="email"
+          label="Email"
+          type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="w-full mb-2 h-9 px-3 bg-slate-950/60 border border-slate-700 rounded text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500/50"
         />
       </div>
 
-      <div className="flex justify-center mt-4">
+      <div className="mt-5 flex justify-center">
         <button
           onClick={handleSave}
-          className="px-6 py-2 bg-slate-800 text-slate-200 rounded-xl border border-slate-700 hover:bg-slate-700"
+          disabled={loading}
+          className="
+            px-8 py-2.5
+            rounded-xl
+            bg-gradient-to-r from-cyan-500 to-blue-600
+            text-white font-medium
+            hover:opacity-90
+            disabled:opacity-60
+            shadow-lg shadow-cyan-500/20
+          "
         >
-          Button
+          {loading ? "Saving..." : "Save Profile"}
         </button>
       </div>
     </div>

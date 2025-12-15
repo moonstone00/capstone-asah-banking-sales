@@ -374,3 +374,4 @@ export default function LeadsTable({ data, totalLeads, role }) {
     </>
   );
 }
+

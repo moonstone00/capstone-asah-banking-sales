@@ -148,6 +148,23 @@ export default function FormManual() {
     });
   };
 
+const inputTextStyle = {
+  "& .MuiInputLabel-root": {
+    color: "#64748b", // abu-abu lembut
+  },
+  "& .MuiInputLabel-root.Mui-focused": {
+    color: "#475569", // sedikit lebih gelap saat focus
+  },
+  "& .MuiOutlinedInput-input": {
+    color: "#64748b", // teks input abu-abu
+  },
+  "& .MuiOutlinedInput-input::placeholder": {
+    color: "#94a3b8", // placeholder lebih pudar
+    opacity: 1,
+  },
+};
+
+
   return (
     <Card title="Input Data Manual">
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -160,6 +177,7 @@ export default function FormManual() {
             type="text"
             required
             variant="outlined"
+            sx={inputTextStyle}
           />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -172,6 +190,7 @@ export default function FormManual() {
             required
             fullWidth
             variant="outlined"
+            sx={inputTextStyle}
           />
           <TextField
             label="Contact Info"
@@ -182,6 +201,7 @@ export default function FormManual() {
             required
             fullWidth
             variant="outlined"
+            sx={inputTextStyle}
           />
           <TextField
             label="Age"
@@ -192,6 +212,7 @@ export default function FormManual() {
             required
             fullWidth
             variant="outlined"
+            sx={inputTextStyle}
           />
           <TextField
             label="Job"
@@ -201,8 +222,9 @@ export default function FormManual() {
             required
             fullWidth
             variant="outlined"
+            sx={inputTextStyle}
           />
-          <FormControl fullWidth>
+          <FormControl fullWidth sx={inputTextStyle}>
             <InputLabel id="marital-label">Marital</InputLabel>
             <Select
               labelId="marital-label"
@@ -225,8 +247,9 @@ export default function FormManual() {
             fullWidth
             variant="outlined"
             color={color.palette}
+            sx={inputTextStyle}
           />
-          <FormControl fullWidth>
+          <FormControl fullWidth sx={inputTextStyle}>
             <InputLabel id="has-default-label">Has Default</InputLabel>
             <Select
               labelId="has-default-label"
@@ -240,7 +263,7 @@ export default function FormManual() {
             </Select>
           </FormControl>
 
-          <FormControl fullWidth>
+          <FormControl fullWidth sx={inputTextStyle}>
             <InputLabel id="housing-label">Housing</InputLabel>
             <Select
               labelId="housing-label"
@@ -254,8 +277,8 @@ export default function FormManual() {
             </Select>
           </FormControl>
 
-          <FormControl fullWidth>
-            <InputLabel id="loan-label">Loan</InputLabel>
+          <FormControl fullWidth sx={inputTextStyle}>
+            <InputLabel id="loan-label" >Loan</InputLabel>
             <Select
               labelId="loan-label"
               label="Loan"
@@ -268,7 +291,7 @@ export default function FormManual() {
             </Select>
           </FormControl>
 
-          <FormControl fullWidth>
+          <FormControl fullWidth sx={inputTextStyle}>
             <InputLabel id="contact-label">Contact</InputLabel>
             <Select
               labelId="contact-label"
@@ -282,7 +305,7 @@ export default function FormManual() {
             </Select>
           </FormControl>
 
-          <FormControl fullWidth>
+          <FormControl fullWidth sx={inputTextStyle}>
             <InputLabel id="month-label">Month</InputLabel>
             <Select
               labelId="month-label"
@@ -296,7 +319,7 @@ export default function FormManual() {
             </Select>
           </FormControl>
 
-          <FormControl fullWidth>
+          <FormControl fullWidth sx={inputTextStyle}>
             <InputLabel id="day-label">Day of Week</InputLabel>
             <Select
               labelId="day-label"
@@ -321,6 +344,7 @@ export default function FormManual() {
             required
             fullWidth
             variant="outlined"
+            sx={inputTextStyle}
           />
           <TextField
             label="Campaign"
@@ -331,6 +355,7 @@ export default function FormManual() {
             required
             fullWidth
             variant="outlined"
+            sx={inputTextStyle}
           />
           <TextField
             label="Pdays"
@@ -341,6 +366,7 @@ export default function FormManual() {
             required
             fullWidth
             variant="outlined"
+            sx={inputTextStyle}
           />
         </div>
 
@@ -354,9 +380,10 @@ export default function FormManual() {
             required
             fullWidth
             variant="outlined"
+            sx={inputTextStyle}
           />
 
-          <FormControl fullWidth>
+          <FormControl fullWidth sx={inputTextStyle}>
             <InputLabel id="poutcome-label">Poutcome</InputLabel>
             <Select
               labelId="poutcome-label"
@@ -382,6 +409,7 @@ export default function FormManual() {
             required
             fullWidth
             variant="outlined"
+            sx={inputTextStyle}
           />
 
           <TextField
@@ -393,6 +421,7 @@ export default function FormManual() {
             required
             fullWidth
             variant="outlined"
+            sx={inputTextStyle}
           />
 
           <TextField
@@ -404,6 +433,7 @@ export default function FormManual() {
             required
             fullWidth
             variant="outlined"
+            sx={inputTextStyle}
           />
         </div>
 

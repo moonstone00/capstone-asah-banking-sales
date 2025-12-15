@@ -55,6 +55,20 @@ export async function loginUser(data) {
   return res.data;
 }
 
+export async function settingProfile(data) {
+  try {
+    // data harus berisi { fullname, name, email }
+    const response = await api.put("/settings/profile", data, {
+      withCredentials: true, // kirim cookie (jika server set cookie httpOnly)
+    });
+    return response.data;
+  } catch (error) {
+    // lebih informatif
+    console.error("settingProfile error:", error?.response?.data || error.message);
+    throw error;
+  }
+}
+
 export async function registerUser(data) {
   const res = await api.post('/auth/register', data);
   return res.data;

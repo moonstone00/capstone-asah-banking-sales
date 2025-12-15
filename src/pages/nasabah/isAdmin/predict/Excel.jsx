@@ -70,7 +70,11 @@ export default function Excel() {
         <label
           htmlFor="csv-file"
           className={`flex flex-col items-center justify-center w-full h-40 border-2 border-dashed rounded-lg cursor-pointer transition duration-300 
-            ${selectedFile ? "border-green-500 bg-green-50/10" : "border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-[#1a1f30]"}`}
+            ${
+              selectedFile
+                ? "border-green-500 bg-green-50/10"
+                : "border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-[#1a1f30]"
+            }`}
         >
           <Upload className="w-8 h-8 mb-3 text-blue-500" />
 
@@ -95,7 +99,13 @@ export default function Excel() {
       <button
         onClick={handleFileUpload}
         disabled={!selectedFile || isPending}
-        className="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg"
+        className="
+            w-full
+            bg-blue-600 hover:bg-blue-700
+            text-white
+            py-2 rounded-lg
+            transition-colors
+          "
       >
         {isPending ? "Memproses..." : "Unggah CSV"}
       </button>
