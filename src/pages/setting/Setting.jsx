@@ -2,7 +2,7 @@
 import React, { useCallback, useState } from "react";
 import ProfileCard from "../../pages/setting/components/ProfileCard";
 import PasswordCard from "../../pages/setting/components/PasswordCard";
-import { settingProfile } from "../../api/fetchApi"; // axios version
+import { settingProfile, changePassword } from "../../api/fetchApi";
 import axios from "axios";
 
 export default function AccountSettings() {
@@ -16,12 +16,17 @@ export default function AccountSettings() {
       const data = await settingProfile(payload);
       alert("Profile updated successfully");
       console.log("Profile update response:", data);
-      window.dispatchEvent(new Event('profileUpdated'));
+      window.dispatchEvent(new Event("profileUpdated"));
       // update UI jika perlu
       return data;
     } catch (err) {
-      console.error("Error updating profile:", err?.response?.data || err.message);
-      alert("Gagal update profile: " + (err?.response?.data?.message || err.message));
+      console.error(
+        "Error updating profile:",
+        err?.response?.data || err.message
+      );
+      alert(
+        "Gagal update profile: " + (err?.response?.data?.message || err.message)
+      );
       throw err;
     } finally {
       setLoading(false);
@@ -29,24 +34,29 @@ export default function AccountSettings() {
   }, []);
 
   const handleUpdatePassword = async (payload) => {
+    setLoading(true);
     try {
-      await axios.put(
-        "/api/settings/change-password",
-        {
-          currentPassword: payload.currentPassword,
-          newPassword: payload.newPassword,
-          confirmPassword: payload.newPassword, // jika backend butuh
-        },
-        { withCredentials: true }
-      );
+      await changePassword({
+        currentPassword: payload.currentPassword,
+        newPassword: payload.newPassword,
+        confirmPassword: payload.confirmPassword,
+      });
 
       alert("Password updated successfully!");
     } catch (error) {
-      console.error(error);
-      alert("Failed to update password");
+      console.error(
+        "Error updating password:",
+        error?.response?.data || error.message
+      );
+      alert(
+        "Failed to update password: " +
+          (error?.response?.data?.message || error.message)
+      );
+    } finally {
+      setLoading(false);
     }
   };
-  
+
   return (
     <>
       <header className="flex items-center justify-between mb-6">
@@ -56,7 +66,7 @@ export default function AccountSettings() {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
             <ProfileCard onUpdate={handleUpdateProfile} loading={loading} />
-            <PasswordCard onUpdate={handleUpdatePassword} loading={loading}/>
+            <PasswordCard onUpdate={handleUpdatePassword} loading={loading} />
           </div>
         </div>
       </div>

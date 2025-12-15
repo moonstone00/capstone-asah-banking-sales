@@ -30,6 +30,16 @@ export async function loginUser(data) {
   }
 }
 
+export async function changePassword(data) {
+  try {
+    const response = await api.put('/settings/change-password', data, { withCredentials: true });
+    return response.data;
+  } catch (error) {
+    console.error('Password error:', error);
+    throw error;
+  }
+}
+
 export async function settingProfile(data) {
   try {
     // data harus berisi { fullname, name, email }
