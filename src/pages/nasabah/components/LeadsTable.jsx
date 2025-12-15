@@ -149,7 +149,7 @@ export default function LeadsTable({ data, totalLeads, role }) {
         cell: ({ row }) => (
           <button
             onClick={() => handleOpen(row.original)}
-            className="text-sky-400 hover:text-sky-300"
+            className="text-sky-400 hover:text-sky-300 cursor-pointer"
           >
             <Edit2Icon size={18} />
           </button>
@@ -212,7 +212,13 @@ export default function LeadsTable({ data, totalLeads, role }) {
       </div>
 
       {/* MODAL */}
-      <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm">
+      <Dialog open={open} onClose={handleClose} fullWidth maxWidth="sm" PaperProps={{
+      sx: {
+          backgroundColor: "#1e2336", 
+          color: "#f1f1f1",  
+          border: "#f1f1f1"    
+        },
+      }}>
         <DialogTitle>Edit Nasabah</DialogTitle>
 
         {selected && (
@@ -246,6 +252,23 @@ export default function LeadsTable({ data, totalLeads, role }) {
                     margin="dense"
                     value={values.duration}
                     onChange={handleChange}
+                    InputLabelProps={{ 
+                      style: { color: "#f1f1f1" } 
+                    }}
+                    InputProps={{
+                      style: { color: "#f1f1f1" }, // teks input
+                      sx: {
+                        "& .MuiOutlinedInput-notchedOutline": {
+                          borderColor: "#f1f1f1", // border normal
+                        },
+                        "&:hover .MuiOutlinedInput-notchedOutline": {
+                          borderColor: "#f1f1f1", // border saat hover
+                        },
+                        "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                          borderColor: "#f1f1f1", // border saat fokus
+                        },
+                      },
+                    }}
                   />
 
                   <TextField
@@ -256,6 +279,23 @@ export default function LeadsTable({ data, totalLeads, role }) {
                     margin="dense"
                     value={values.prediksi_result}
                     onChange={handleChange}
+                    InputLabelProps={{ 
+                      style: { color: "#f1f1f1" } 
+                    }}
+                    InputProps={{
+                      style: { color: "#f1f1f1" }, // teks input
+                      sx: {
+                        "& .MuiOutlinedInput-notchedOutline": {
+                          borderColor: "#f1f1f1", // border normal
+                        },
+                        "&:hover .MuiOutlinedInput-notchedOutline": {
+                          borderColor: "#f1f1f1", // border saat hover
+                        },
+                        "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                          borderColor: "#f1f1f1", // border saat fokus
+                        },
+                      },
+                    }}
                   >
                     <MenuItem value="yes">yes</MenuItem>
                     <MenuItem value="no">no</MenuItem>
@@ -270,6 +310,23 @@ export default function LeadsTable({ data, totalLeads, role }) {
                     value={values.contacted}
                     onChange={handleChange}
                     disabled={selected.contacted === "done"}
+                    InputLabelProps={{ 
+                      style: { color: "#f1f1f1" } 
+                    }}
+                    InputProps={{
+                      style: { color: "#f1f1f1" }, // teks input
+                      sx: {
+                        "& .MuiOutlinedInput-notchedOutline": {
+                          borderColor: "#f1f1f1", // border normal
+                        },
+                        "&:hover .MuiOutlinedInput-notchedOutline": {
+                          borderColor: "#f1f1f1", // border saat hover
+                        },
+                        "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                          borderColor: "#f1f1f1", // border saat fokus
+                        },
+                      },
+                    }}
                   >
                     <MenuItem value="yet">yet</MenuItem>
                     <MenuItem value="done">done</MenuItem>
@@ -283,7 +340,23 @@ export default function LeadsTable({ data, totalLeads, role }) {
                     margin="dense"
                     value={values.date_contact}
                     onChange={handleChange}
-                    InputLabelProps={{ shrink: true }}
+                    InputLabelProps={{ 
+                      style: { color: "#f1f1f1" } 
+                    }}
+                    InputProps={{
+                      style: { color: "#f1f1f1" }, // teks input
+                      sx: {
+                        "& .MuiOutlinedInput-notchedOutline": {
+                          borderColor: "#f1f1f1", // border normal
+                        },
+                        "&:hover .MuiOutlinedInput-notchedOutline": {
+                          borderColor: "#f1f1f1", // border saat hover
+                        },
+                        "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
+                          borderColor: "#f1f1f1", // border saat fokus
+                        },
+                      },
+                    }}
                   />
                 </DialogContent>
 

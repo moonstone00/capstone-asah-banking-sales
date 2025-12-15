@@ -1,4 +1,3 @@
-// hooks/dashboard/useChartWeek.js
 import { useQuery } from "@tanstack/react-query";
 import { api } from "../../api/fetchApi";
 import dayjs from "dayjs";

@@ -1,4 +1,3 @@
-// hooks/useLogin.js
 import { useNavigate } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { useFormik } from "formik";
@@ -13,6 +12,7 @@ export function useLogin() {
     mutationFn: loginUser,
     onSuccess: (response) => {
       localStorage.setItem("user", response.user.role);
+      localStorage.setItem("fullname", response.user.fullname);
       navigate(ROUTES.dashboard);
     },
     onError: (err) => {

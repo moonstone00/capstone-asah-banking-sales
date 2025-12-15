@@ -85,6 +85,7 @@ export default function Layout({ children }) {
 
     // Bersihkan localStorage
     localStorage.removeItem("user");
+    localStorage.removeItem("fullname");
     
     // Redirect ke halaman login
     navigate("/login");
@@ -146,8 +147,14 @@ export default function Layout({ children }) {
   };
 
   const getInitials = (name) => {
-    return name.split(' ').map(n => n[0]).join('').toUpperCase();
+    const words = name.trim().split(' ').filter(Boolean); // hapus spasi kosong
+    if (words.length === 0) return '';
+    if (words.length === 1) return words[0][0].toUpperCase();
+    // ambil maksimal 2 kata
+    const firstTwoWords = words.slice(0, 2);
+    return firstTwoWords.map(w => w[0].toUpperCase()).join('');
   };
+
 
   return (
     <div className={`min-h-screen ${isDarkMode ? 'dark' : ''}`}>
@@ -307,15 +314,15 @@ export default function Layout({ children }) {
               }`}
             >
               <div className="w-10 h-10 bg-gray-400 dark:bg-gray-600 rounded-full flex items-center justify-center flex-shrink-0 shadow-md">
-                <span className="text-sm font-bold text-white">{getInitials(userName)}</span>
+                <span className="text-sm font-bold text-white">{getInitials(localStorage.getItem("fullname") || "")}</span>
               </div>
               {isSidebarOpen && (
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-semibold text-gray-800 dark:text-white truncate">
-                    {userName}
+                    {localStorage.getItem("fullname")}
                   </p>
                   <p className="text-xs text-gray-500 dark:text-gray-400 truncate">
-                    Administrator
+                    {localStorage.getItem("user")}
                   </p>
                 </div>
               )}
