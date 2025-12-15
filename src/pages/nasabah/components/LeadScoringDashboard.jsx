@@ -6,7 +6,9 @@ const formatDate = (date) => {
   const year = date.getFullYear();
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
+
   return `${year}-${month}-${day}`; 
+
 };
 
 const initialLeads = [
@@ -74,6 +76,7 @@ const initialLeads = [
     status: "Contacted",
     lastContact: "2024-01-08",
   },
+
   {
     id: 9,
     name: "William Johnson",
@@ -82,6 +85,7 @@ const initialLeads = [
     status: "Contacted",
     lastContact: "2024-01-08",
   },
+
 ];
 
 export default function LeadScoringDashboard() {
@@ -113,6 +117,7 @@ export default function LeadScoringDashboard() {
         return {
           ...lead,
           status: newStatus,
+
           lastContact: wasNew ? formatDate(new Date()) : "",
         };
       })
@@ -151,6 +156,7 @@ export default function LeadScoringDashboard() {
   return (
     <div className="mb-6 flex flex-col gap-4 rounded-2xl bg-deposito text-slate-100 px-8 py-8">
       <div className="w-full max-w-[1600px] mx-auto px-4">
+
         <FilterBar
           search={searchName}
           onSearchChange={setSearchName}
@@ -174,3 +180,4 @@ export default function LeadScoringDashboard() {
     </div>
   );
 }
+

@@ -157,3 +157,4 @@ export default function LeadsTable({ leads, totalLeads, onToggleStatus }) {
     </div>
   );
 }
+
